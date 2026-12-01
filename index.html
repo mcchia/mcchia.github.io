@@ -252,676 +252,394 @@
      ═══════════════════════════════════════════════════════════════ -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #070c1a;
-  --bg2: #0d1326;
-  --surface: rgba(255,255,255,0.04);
-  --surface2: rgba(255,255,255,0.07);
-  --border: rgba(255,255,255,0.08);
-  --border2: rgba(255,255,255,0.14);
-  --text: #edf0f8;
-  --text2: #8a92ad;
-  --text3: #5d6582;
-  --blue: #4f8ef7;
-  --blue-glow: rgba(79,142,247,0.18);
-  --teal: #22d3c8;
-  --teal-glow: rgba(34,211,200,0.15);
-  --violet: #a78bfa;
-  --violet-glow: rgba(167,139,250,0.15);
-  --silver: rgba(255,255,255,0.55);
-  --mono: 'JetBrains Mono', monospace;
+:root{
+  --bg:#070c1a;
+  --bg2:#0d1326;
+  --surface:#121b35;
+  --surface2:#18223f;
+  --line:rgba(255,255,255,.09);
+  --line2:rgba(255,255,255,.16);
+  --text:#edf0f8;
+  --text2:#b3bccf;
+  --text3:#8e97b2;
+  --blue:#8fa3d4;
+  --blue-strong:#1b2a57;
+  --blue-ink:#0e1a3d;
+  --teal:#22d3c8;--coral:#ff6b4a;--amber:#c3cff0;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --sans:'Schibsted Grotesk',system-ui,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;font-size:16px}
-body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden}
-
-/* SKIP LINK — hidden until focused, then visible for keyboard users */
-.skip-link{
-  position:absolute;top:-100%;left:1rem;z-index:9999;
-  padding:0.5rem 1rem;background:var(--blue);color:#fff;
-  font-size:0.875rem;font-weight:600;border-radius:0 0 6px 6px;
-  text-decoration:none;transition:top 0.2s;
-}
-.skip-link:focus{top:0}
-
-/* FOCUS VISIBLE — keyboard navigation outline */
-:focus-visible{
-  outline:2px solid var(--blue);
-  outline-offset:3px;
-  border-radius:4px;
-}
-
-/* SCROLLBAR */
-::-webkit-scrollbar{width:4px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;opacity:.35}
+::selection{background:var(--blue);color:#fff}
+::-webkit-scrollbar{width:8px}
 ::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+::-webkit-scrollbar-thumb{background:var(--surface2);border-radius:8px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+ul,ol{list-style:none}
+a{color:inherit}
 
-/* GRID BACKGROUND */
-body::before{
-  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
-  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
-  background-size:64px 64px;opacity:0.5;
-}
+.skip-link{position:absolute;top:-100%;left:1rem;z-index:9999;padding:.5rem 1rem;background:var(--blue-strong);color:#fff;font-weight:600;font-size:.875rem;text-decoration:none;border-radius:0 0 6px 6px}
+.skip-link:focus{top:0}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mono{font-family:var(--mono)}
+.small{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text3)}
+
+.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 4rem}
+section{position:relative;z-index:1;scroll-margin-top:80px}
+section[id],.case-study-anchor{scroll-margin-top:80px}
+.sec{padding:7rem 0;border-top:1px solid var(--line)}
+.sec.alt{background:var(--bg2)}
+.sec-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2rem;margin-bottom:3rem}
+.sec-h2{font-size:clamp(2.2rem,4.4vw,3.6rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;max-width:20ch}
+.sec-meta{font-family:var(--mono);font-size:.8rem;color:#9cc2ff;background:rgba(143,163,212,.1);border:1px solid rgba(143,163,212,.3);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+.sec-sub{font-size:1.1rem;color:var(--text2);max-width:40rem;margin-top:1.25rem;line-height:1.65}
 
 /* NAV */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 4rem;height:64px;
-  background:rgba(7,12,26,0.7);
-  backdrop-filter:blur(20px);
-  border-bottom:1px solid var(--border);
-  transition:all 0.3s;
-}
-.nav-logo{
-  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1rem;
-  color:var(--text);letter-spacing:-0.02em;
-  display:flex;align-items:center;gap:0.5rem;
-  text-decoration:none;
-}
+nav#main-nav{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 4rem;background:rgba(7,12,26,.92);border-bottom:1px solid var(--line)}
+.nav-logo{font-weight:700;font-size:1.05rem;text-decoration:none;font-family:var(--mono);letter-spacing:-.01em}
 .nav-logo span{color:var(--blue)}
-.nav-links{display:flex;align-items:center;gap:1.75rem}
-.nav-links a{
-  font-size:0.78rem;font-weight:500;color:var(--text2);text-decoration:none;
-  letter-spacing:0.04em;text-transform:uppercase;
-  transition:color 0.2s;
-  position:relative;
-}
-.nav-links a.active,
-.nav-links a:hover{color:var(--text)}
-.nav-links a.active::after{
-  content:'';position:absolute;bottom:-2px;left:0;right:0;height:1px;
-  background:var(--blue);
-}
-.nav-cta{
-  padding:0.45rem 1.1rem;border:1px solid var(--blue);
-  color:var(--blue);border-radius:6px;font-size:0.78rem;font-weight:600;
-  transition:all 0.2s;
-}
-.nav-cta:hover{background:var(--blue);color:#fff !important}
-
-/* Hamburger toggle */
-.nav-toggle{
-  display:none;
-  width:38px;height:38px;border:1px solid var(--border2);
-  background:var(--surface);border-radius:8px;
-  cursor:pointer;padding:0;
-  flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  transition:all 0.2s;
-}
-.nav-toggle:hover{border-color:var(--blue)}
-.nav-toggle-bar{
-  display:block;width:18px;height:1.5px;
-  background:var(--text);border-radius:2px;
-  transition:transform 0.25s, opacity 0.25s;
-}
+.nav-links{display:flex;align-items:center;gap:1.6rem}
+.nav-links a{font-size:.82rem;font-weight:500;color:var(--text2);text-decoration:none}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-cta{padding:.45rem 1rem;border:1px solid var(--blue);color:var(--text)!important;border-radius:999px}
+.nav-cta:hover{background:var(--blue-strong);border-color:var(--blue-strong);color:#fff!important}
+.nav-toggle{display:none;width:40px;height:40px;border:1px solid var(--line2);background:transparent;border-radius:10px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.nav-toggle-bar{display:block;width:18px;height:1.5px;background:var(--text);transition:transform .25s,opacity .25s}
 .nav-toggle.open .nav-toggle-bar:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
 .nav-toggle.open .nav-toggle-bar:nth-child(2){opacity:0}
 .nav-toggle.open .nav-toggle-bar:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
 
-/* SECTIONS */
-section{position:relative;z-index:1}
-section[id], .case-study-anchor{scroll-margin-top:90px}
-
 /* HERO */
-#hero{
-  min-height:100vh;display:flex;align-items:center;
-  padding:6rem 4rem 4rem;overflow:hidden;
-}
-.hero-inner{
-  max-width:1200px;margin:0 auto;width:100%;
-  display:grid;grid-template-columns:1.1fr 0.9fr;gap:4rem;align-items:center;
-}
-.hero-left{display:flex;flex-direction:column;gap:1.4rem}
-.hero-badge{
-  display:inline-flex;align-items:center;gap:0.5rem;
-  padding:0.35rem 0.9rem;border:1px solid var(--border2);
-  border-radius:100px;width:fit-content;
-  font-size:0.72rem;font-weight:500;color:var(--text2);
-  font-family:var(--mono);
-  background:var(--surface);
-}
-.hero-badge::before{
-  content:'';width:6px;height:6px;border-radius:50%;
-  background:var(--teal);
-  box-shadow:0 0 8px var(--teal);
-}
+#hero{padding:9rem 0 6rem}
+.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:4.5rem;align-items:start}
+.hero-badge{display:none}
+.hero-name{font-size:clamp(3.4rem,8.2vw,7rem);font-weight:700;letter-spacing:-.045em;line-height:.92}
+.hero-role{margin-top:1.6rem;font-size:clamp(1.25rem,2vw,1.6rem);font-weight:600;letter-spacing:-.015em;line-height:1.25;color:var(--text)}
+.hero-domain{margin-top:.9rem;font-size:.85rem;color:var(--blue)}
+.hero-lead{margin-top:1.8rem;font-size:1.15rem;color:var(--text);max-width:36rem;line-height:1.6}
+.hero-sub{margin-top:1rem;font-size:1rem;color:var(--text2);max-width:36rem;line-height:1.7}
+.hero-tags{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.5rem}
+.hero-tags li{font-size:.85rem;color:var(--text2);padding:.35rem .8rem;border:1px solid var(--line2);border-radius:999px}
+.hero-ctas{margin-top:2.25rem;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.btn-primary,.btn-secondary{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.45rem;font-weight:600;font-size:.95rem;text-decoration:none;border-radius:999px;border:1px solid transparent;transition:background .2s,color .2s,border-color .2s}
+.btn-primary{background:var(--blue-strong);color:#fff}
+.btn-primary:hover{background:#1a4fb3}
+.btn-secondary{background:transparent;color:var(--text);border-color:var(--line2)}
+.btn-secondary:hover{border-color:var(--blue);color:var(--blue)}
+.btn-link{font-size:.95rem;font-weight:600;color:var(--blue);text-decoration:none;padding:.85rem .4rem}
+.btn-link:hover{text-decoration:underline;text-underline-offset:4px}
 
-.hero-name{
-  font-family:'Plus Jakarta Sans',sans-serif;
-  font-size:clamp(2.4rem,5.5vw,4rem);font-weight:800;
-  line-height:1.05;letter-spacing:-0.035em;
-  color:var(--text);
-  margin-bottom:0.1rem;
-}
-.hero-name-accent{
-  background:linear-gradient(135deg,var(--blue) 0%,var(--teal) 50%,var(--violet) 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-}
-.hero-domain{
-  font-family:'Plus Jakarta Sans',sans-serif;
-  font-size:clamp(1rem,1.5vw,1.2rem);font-weight:600;
-  color:var(--teal);letter-spacing:-0.005em;line-height:1.4;text-wrap:balance;
-  margin-bottom:-0.7rem;
-}
-.hero-domain span{white-space:nowrap}
-.hero-domain i{font-style:normal;color:var(--text3);margin:0 0.4rem}
-.hero-h1{
-  font-family:'Plus Jakarta Sans',sans-serif;
-  font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:700;
-  line-height:1.25;letter-spacing:-0.02em;
-  color:var(--text);
-}
-.hero-h1 em{
-  font-style:normal;
-  background:linear-gradient(135deg,var(--blue) 0%,var(--teal) 50%,var(--violet) 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-}
-.hero-lead{
-  font-size:1.05rem;color:var(--text);line-height:1.7;max-width:560px;font-weight:400;
-}
-.hero-sub{
-  font-size:0.92rem;color:var(--text2);line-height:1.75;max-width:540px;
-}
-.hero-tags{
-  display:flex;flex-wrap:wrap;gap:0.4rem;
-}
-.hero-tag{
-  font-size:0.7rem;font-weight:500;font-family:var(--mono);
-  color:var(--text2);padding:0.25rem 0.65rem;
-  border:1px solid var(--border2);border-radius:4px;
-}
-.hero-ctas{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
-.btn-primary{
-  display:inline-flex;align-items:center;gap:0.5rem;
-  padding:0.7rem 1.5rem;background:var(--blue);
-  color:#fff;border-radius:8px;font-weight:600;font-size:0.88rem;
-  text-decoration:none;border:none;cursor:pointer;
-  transition:all 0.2s;
-  box-shadow:0 0 24px rgba(79,142,247,0.35);
-}
-.btn-primary:hover{transform:translateY(-1px);box-shadow:0 0 36px rgba(79,142,247,0.5)}
-.btn-secondary{
-  display:inline-flex;align-items:center;gap:0.5rem;
-  padding:0.7rem 1.5rem;background:var(--surface);
-  color:var(--text);border-radius:8px;font-weight:600;font-size:0.88rem;
-  text-decoration:none;border:1px solid var(--border2);cursor:pointer;
-  transition:all 0.2s;
-}
-.btn-secondary:hover{background:var(--surface2);border-color:var(--blue)}
-.btn-link{
-  font-size:0.85rem;color:var(--blue);text-decoration:none;
-  display:inline-flex;align-items:center;gap:0.35rem;font-weight:500;
-  transition:opacity 0.2s;
-}
-.btn-link:hover{opacity:0.7}
+.entries{margin-top:2.5rem;display:grid;gap:.6rem}
+.entry{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;padding:1.1rem 1.4rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--text);transition:border-color .2s,background .2s}
+.entry:hover{border-color:var(--blue);background:var(--surface2)}
+.entry-label{font-weight:650;font-size:1.05rem;white-space:nowrap}
+.entry-desc{font-size:.88rem;color:var(--text2)}
+.entry-arrow{color:var(--blue);flex:none}
 
-/* HERO VISUAL — the problem-to-outcome sequence, with the contexts it has been applied in */
-.hero-right{position:relative;height:500px}
-.hero-canvas{position:relative;width:100%;height:100%}
-.hero-connections{position:absolute;inset:0;pointer-events:none}
-.flow-frame{
-  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  width:264px;
-  background:rgba(13,19,38,0.94);
-  border:1px solid var(--border2);border-radius:12px;
-  overflow:hidden;
-  box-shadow:0 0 60px rgba(79,142,247,0.12);
-}
-.df-header{
-  display:flex;align-items:center;gap:0.5rem;
-  padding:0.65rem 0.85rem;border-bottom:1px solid var(--border);
-  background:rgba(255,255,255,0.03);
-}
-.df-dot{width:7px;height:7px;border-radius:50%}
-.df-title{font-family:var(--mono);font-size:0.62rem;color:var(--text2);margin-left:auto}
-.flow-steps{list-style:none;padding:0.7rem 0.85rem 0.8rem;display:flex;flex-direction:column;gap:0.42rem}
-.flow-step{display:flex;align-items:center;gap:0.6rem;font-size:0.7rem;color:var(--text2)}
-.flow-step span{
-  font-family:var(--mono);font-size:0.56rem;color:var(--blue);
-  width:22px;height:18px;border:1px solid rgba(79,142,247,0.35);border-radius:4px;
-  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
-}
-.flow-step.end{color:var(--text)}
-.flow-step.end span{color:var(--teal);border-color:rgba(34,211,200,0.45)}
+/* MEASURED PANEL — solid blue block */
+.metric-panel{background:var(--blue-strong);border-radius:24px;padding:2rem 1.8rem;color:#fff}
+.metric-panel-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:#fff;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,.3)}
+.metric-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.metric-table th,.metric-table td{padding:1.05rem .3rem;border-bottom:1px solid rgba(255,255,255,.2);text-align:left;vertical-align:top}
+.metric-table th{font-family:var(--mono);font-size:.78rem;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:#fff;border-bottom:1px solid rgba(255,255,255,.3)}
+.metric-val{font-size:2.3rem;font-weight:700;letter-spacing:-.03em;color:#fff;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.metric-label{font-weight:650;line-height:1.3}
+.metric-ctx{color:#fff;font-size:.82rem;line-height:1.45;margin-top:.25rem}
+.metric-src{font-family:var(--mono);font-size:.78rem;color:#fff;white-space:nowrap}
+.metric-panel .metric-table tbody tr:last-child td{border-bottom:0}
+.metric-panel .metric-table th:last-child,.metric-panel .metric-src{display:none}
 
-.artifact{
-  position:absolute;
-  background:rgba(13,19,38,0.92);
-  border:1px solid var(--border2);
-  border-radius:8px;
-  padding:0.55rem 0.75rem;
-  display:flex;flex-direction:column;gap:0.2rem;
-  backdrop-filter:blur(12px);
-  cursor:default;
-  transition:box-shadow 0.3s;
-  white-space:nowrap;
-}
-.artifact:hover{box-shadow:0 0 20px var(--blue-glow)}
-.art-tag{font-size:0.55rem;font-family:var(--mono);font-weight:500;text-transform:uppercase;letter-spacing:0.06em}
-.art-label{font-size:0.72rem;font-weight:600;color:var(--text)}
-.art-sub{font-size:0.58rem;color:var(--text3);font-family:var(--mono)}
-.a1{top:4%;left:2%}
-.a2{top:8%;right:0%}
-.a3{top:42%;left:-4%}
-.a4{top:42%;right:-4%}
-.a5{bottom:6%;left:4%}
-.a6{bottom:4%;right:2%}
+/* SPEC ROWS → cards */
+.spec{display:grid;gap:.9rem}
+.spec-row{display:grid;grid-template-columns:4.5rem minmax(0,1fr) minmax(0,1.5fr);gap:2rem;padding:1.8rem 2rem;background:var(--surface);border:1px solid var(--line);border-radius:18px;transition:border-color .2s,background .2s}
+.spec-row:hover{border-color:rgba(143,163,212,.5);background:var(--surface2)}
+.req-id{font-family:var(--mono);font-size:.8rem;color:var(--blue);padding-top:.25rem}
+.row-title{font-weight:650;font-size:1.2rem;letter-spacing:-.015em;line-height:1.3}
+.row-body{font-size:.97rem;color:var(--text2);line-height:1.6}
+.row-body .proof{display:block;margin-top:.7rem;color:var(--text);font-size:.92rem}
+.proof-label{display:inline-block;font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--teal);margin-right:.6rem}
 
-/* SECTION COMMON */
-.section-wrap{max-width:1200px;margin:0 auto;padding:6rem 4rem}
-.section-label{
-  font-family:var(--mono);font-size:0.7rem;font-weight:500;
-  color:var(--blue);text-transform:uppercase;letter-spacing:0.12em;
-  display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;
-}
-.section-label::before{content:'';width:24px;height:1px;background:var(--blue)}
-.section-h2{
-  font-family:'Plus Jakarta Sans',sans-serif;
-  font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;
-  letter-spacing:-0.03em;line-height:1.15;margin-bottom:0.75rem;
-}
-.section-sub{font-size:0.95rem;color:var(--text2);max-width:640px;line-height:1.7}
-.small-label{
-  font-size:0.66rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;
-  color:var(--text3);font-family:var(--mono);
-}
+/* FLOW */
+.flow-row{grid-template-columns:4.5rem minmax(0,1fr);padding:1.3rem 2rem}
+.flow-track{grid-template-columns:repeat(3,1fr);gap:.9rem}
+.flow-track .flow-row{position:relative;grid-template-columns:1fr;gap:.4rem;padding:1.5rem 1.6rem;min-height:112px;align-content:center}
+.flow-track .req-id{padding:0}
+.flow-track .row-title{font-size:1.15rem}
+.flow-track .flow-row:not(:nth-child(3n)):not(:last-child)::after{content:"";position:absolute;right:-.95rem;top:50%;width:.9rem;height:1px;background:var(--blue)}
+.flow-row.end{background:var(--blue-ink);border-color:rgba(143,163,212,.5)}
+.flow-row.end .row-title,.flow-row.end .req-id{color:#fff}
+.contexts{margin-top:3.5rem}
+.contexts-label{font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:1rem}
+.context-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+.context{padding:1.3rem 1.4rem;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.context-tag{display:inline-block;font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--teal)}
+.context-label{display:block;font-weight:650;font-size:1.02rem;margin-top:.5rem}
+.context-sub{display:block;font-size:.8rem;color:var(--text2);margin-top:.3rem}
 
-/* SELECTED OUTCOMES */
-#outcomes{background:var(--bg2)}
-#outcomes .section-wrap{padding-top:4.5rem;padding-bottom:4.5rem}
-.outcomes-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.25rem;
-}
-.outcome{
-  background:var(--surface);border:1px solid var(--border);border-radius:12px;
-  padding:1.25rem 1.1rem 1.1rem;display:flex;flex-direction:column;gap:0.3rem;
-}
-.outcome-val{
-  font-family:'Plus Jakarta Sans',sans-serif;font-size:2.25rem;font-weight:800;
-  letter-spacing:-0.035em;line-height:1.05;margin-bottom:0.2rem;
-  background:linear-gradient(135deg,var(--blue) 0%,var(--teal) 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-}
-.outcome-label{font-size:0.86rem;font-weight:600;color:var(--text);line-height:1.35}
-.outcome-context{font-size:0.74rem;color:var(--text2);line-height:1.45}
-.outcomes-sub{max-width:560px}
-.outcome-source{
-  margin-top:auto;padding-top:0.75rem;
-  font-family:var(--mono);font-size:0.6rem;color:var(--text3);letter-spacing:0.04em;
-}
-
-/* WHAT I DO */
-#what-i-do{background:var(--bg)}
-.systems-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2.25rem}
-.system-card{
-  position:relative;overflow:hidden;
-  background:var(--surface);border:1px solid var(--border);border-radius:12px;
-  padding:1.5rem 1.4rem;
-  display:flex;flex-direction:column;gap:0.6rem;
-  transition:box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
-}
-.system-card:hover{
-  border-color:rgba(79,142,247,0.45);
-  background:rgba(79,142,247,0.05);
-  box-shadow:0 0 22px rgba(79,142,247,0.12);
-}
-.system-num{font-family:var(--mono);font-size:0.66rem;color:var(--blue);letter-spacing:0.08em}
-.system-title{
-  font-family:'Plus Jakarta Sans',sans-serif;font-size:1.05rem;font-weight:700;
-  letter-spacing:-0.01em;
-}
-.system-desc{font-size:0.85rem;color:var(--text2);line-height:1.65}
-.system-proof{
-  margin-top:auto;padding-top:0.75rem;border-top:1px solid var(--border);
-  font-size:0.77rem;color:var(--text2);line-height:1.55;
-}
-.system-proof .small-label{display:block;margin-bottom:0.25rem}
+/* OUTCOMES on the page surface */
+#outcomes .metric-table th{color:var(--text3);border-bottom:1px solid var(--line2)}
+#outcomes .metric-table td{border-bottom:1px solid var(--line)}
+#outcomes .metric-val{color:var(--blue)}
+#outcomes .metric-ctx{color:var(--text2)}
+#outcomes .metric-src{color:var(--text3)}
+#outcomes .sec-sub{color:var(--text2)}
 
 /* HOW I WORK */
-#how-i-work{background:var(--bg2)}
-.method-grid{
-  list-style:none;
-  display:grid;grid-template-columns:repeat(7,1fr);gap:0.75rem;margin-top:2.5rem;
-  position:relative;
-}
-.method-step{
-  background:var(--surface);border:1px solid var(--border);border-radius:10px;
-  padding:1rem 0.9rem;display:flex;flex-direction:column;gap:0.45rem;
-}
-.method-num{font-family:var(--mono);font-size:0.64rem;color:var(--blue);font-weight:500}
-.method-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.9rem;font-weight:700}
-.method-text{font-size:0.74rem;color:var(--text2);line-height:1.55}
-.method-step.measure{border-color:rgba(34,211,200,0.45);background:rgba(34,211,200,0.05)}
-.method-step.measure .method-num{color:var(--teal)}
-.principles{display:grid;grid-template-columns:repeat(4,1fr);gap:0.65rem;margin-top:0.75rem}
-.principle{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:8px;padding:0.75rem 1rem;
-  font-size:0.78rem;font-weight:500;color:var(--text2);
-  border-left:2px solid var(--blue);
-  line-height:1.4;
-}
+.method-row{grid-template-columns:4.5rem minmax(0,1fr) minmax(0,2fr)}
+.method-row.measure{background:var(--blue-ink);border-color:rgba(143,163,212,.5)}
+.method-row.measure .row-title,.method-row.measure .req-id{color:#fff}
+.principles-label{margin-top:3rem;font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text3)}
+.principles{margin-top:1rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.principle{padding:1.2rem 1.2rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;font-weight:600;font-size:.98rem;line-height:1.35}
 
-/* CASE STUDY ACCORDION */
-#case-studies{background:var(--bg)}
-.case-accordion{display:flex;flex-direction:column;gap:0.95rem;margin-top:2rem}
-.case-item{
-  background:var(--surface);border:1px solid var(--border);border-radius:14px;
-  overflow:hidden;transition:border-color 0.25s, background 0.25s, box-shadow 0.25s;
-}
-.case-item:hover{border-color:var(--border2);background:var(--surface2)}
-.case-item.open{border-color:rgba(79,142,247,0.5);box-shadow:0 0 24px rgba(79,142,247,0.12)}
-.case-head{padding:1.35rem 1.35rem 1.1rem}
-.case-kicker{font-family:var(--mono);font-size:0.64rem;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.45rem}
-.case-h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.15rem;font-weight:700;letter-spacing:-0.02em;line-height:1.3}
-.case-summary{font-size:0.85rem;color:var(--text2);line-height:1.6;margin-top:0.55rem;max-width:860px}
-.case-meta{display:flex;align-items:center;justify-content:space-between;gap:0.8rem;margin-top:0.75rem;flex-wrap:wrap}
-.case-tags{display:flex;flex-wrap:wrap;gap:0.35rem}
-.case-tag{
-  font-size:0.65rem;font-weight:500;font-family:var(--mono);
-  padding:0.2rem 0.55rem;border-radius:4px;
-  border:1px solid var(--border2);color:var(--text2);
-}
-.case-tag.blue{border-color:rgba(79,142,247,0.35);color:var(--blue);background:rgba(79,142,247,0.07)}
-.case-tag.teal{border-color:rgba(34,211,200,0.35);color:var(--teal);background:rgba(34,211,200,0.07)}
-.impact-pill{
-  font-size:0.64rem;font-family:var(--mono);font-weight:600;color:var(--teal);
-  border:1px solid rgba(34,211,200,0.35);background:rgba(34,211,200,0.08);
-  border-radius:999px;padding:0.22rem 0.58rem;
-}
-.impact-pill.muted{color:var(--text2);border-color:var(--border2);background:var(--surface)}
-.case-toggle{
-  margin-top:0.8rem;background:var(--bg);color:var(--text);border:1px solid var(--border2);
-  border-radius:8px;padding:0.52rem 0.82rem;font-size:0.76rem;font-weight:600;cursor:pointer;
-  transition:all 0.22s;
-}
+/* CASE STUDIES */
+.case-accordion{display:grid;gap:1rem}
+.case-item{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;transition:border-color .2s}
+.case-item:hover{border-color:var(--line2)}
+.case-item.open{border-color:rgba(143,163,212,.55)}
+.case-item::before{content:attr(data-id);position:absolute;right:1.6rem;top:1.5rem;font-family:var(--mono);font-size:.78rem;color:var(--text3)}
+.case-head{padding:1.9rem 2rem 1.6rem}
+.case-h3{font-size:1.4rem;font-weight:650;letter-spacing:-.02em;line-height:1.25;max-width:40rem;padding-right:4rem}
+.case-summary{font-size:.98rem;color:var(--text2);margin-top:.7rem;max-width:48rem;line-height:1.6}
+.case-meta{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.1rem;flex-wrap:wrap}
+.case-tags{display:flex;flex-wrap:wrap;gap:.45rem}
+.case-tag{font-size:.78rem;padding:.3rem .7rem;border:1px solid var(--line2);color:var(--text2);border-radius:999px}
+.case-tag.case-org{background:var(--blue-strong);color:#fff;border-color:var(--blue-strong);font-weight:600}
+.impact-pill{font-family:var(--mono);font-size:.82rem;color:var(--teal)}
+.impact-pill.muted{color:var(--text3)}
+.case-toggle{margin-top:1.2rem;background:transparent;border:1px solid var(--line2);color:var(--text);padding:.5rem 1rem;font-family:var(--sans);font-size:.85rem;font-weight:600;cursor:pointer;border-radius:999px}
 .case-toggle:hover{border-color:var(--blue);color:var(--blue)}
-.case-body-wrap{
-  max-height:0;overflow:hidden;transition:max-height 0.35s ease;
-}
-.case-item.open .case-body-wrap{max-height:1400px}
-.case-body{padding:0 1.35rem 1.35rem}
-.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.85rem}
-.case-block{
-  background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:0.9rem;
-}
-.case-block.result{border-left:2px solid var(--teal)}
-.case-label{
-  font-size:0.64rem;color:var(--text3);font-family:var(--mono);
-  text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.45rem;
-}
-.case-text{font-size:0.8rem;color:var(--text2);line-height:1.55}
-.case-list{display:flex;flex-direction:column;gap:0.35rem}
+.case-body-wrap{max-height:0;overflow:hidden;visibility:hidden;transition:max-height .35s ease,visibility .35s}
+.case-item.open .case-body-wrap{max-height:2400px;visibility:visible}
+.case-body{padding:0 2rem 2rem}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.case-block{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.3rem}
+.case-block.wide{grid-column:1/-1}
+.case-block.result{border-color:rgba(34,211,200,.35)}
+.case-label{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:.6rem}
+.case-block.result .case-label{color:var(--teal)}
+.case-text{font-size:.94rem;color:var(--text2);line-height:1.6}
+.case-list{display:flex;flex-direction:column;gap:.5rem}
+.tl-bullet{font-size:.92rem;color:var(--text2);padding-left:1.1rem;position:relative;line-height:1.55}
+.tl-bullet::before{content:'';position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--blue)}
 
 /* EXPERIENCE */
-#experience{background:var(--bg2)}
-.career-story{
-  margin-top:1.75rem;max-width:760px;
-  font-size:0.92rem;color:var(--text2);line-height:1.8;
-}
-.career-story p + p{margin-top:0.9rem}
-.timeline{margin-top:3rem;position:relative;padding-left:2rem}
-.timeline::before{
-  content:'';position:absolute;left:0;top:0.25rem;bottom:0;width:1px;
-  background:linear-gradient(180deg,var(--blue) 0%,var(--teal) 50%,var(--border) 100%);
-}
-.tl-item{
-  position:relative;margin-bottom:2.25rem;padding-left:2rem;
-}
-.tl-dot{
-  position:absolute;left:-2.5rem;top:0.25rem;
-  width:12px;height:12px;border-radius:50%;
-  background:var(--bg2);border:2px solid var(--blue);
-  box-shadow:0 0 10px rgba(79,142,247,0.4);
-  transition:all 0.3s;
-}
-.tl-item:hover .tl-dot{background:var(--blue)}
-.tl-card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:12px;padding:1.5rem 1.75rem;
-  transition:all 0.3s;
-}
-.tl-item:hover .tl-card{border-color:var(--border2);background:var(--surface2)}
-.tl-card.featured{padding:1.75rem 2rem}
-.tl-header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:0.75rem}
-.tl-company{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.05rem;font-weight:700}
-.tl-dates{font-family:var(--mono);font-size:0.7rem;color:var(--text3);white-space:nowrap;margin-top:0.2rem}
-.tl-role{font-size:0.8rem;font-weight:600;color:var(--blue);margin-bottom:0.2rem;font-family:var(--mono)}
-.tl-prev{font-size:0.74rem;color:var(--text3);margin-bottom:0.5rem}
-.tl-desc{font-size:0.85rem;color:var(--text2);line-height:1.65;margin:0.4rem 0 0.85rem}
-.tl-bullets{display:flex;flex-direction:column;gap:0.4rem}
-.tl-bullet{
-  font-size:0.8rem;color:var(--text2);padding-left:1rem;position:relative;line-height:1.55;
-}
-.tl-bullet::before{
-  content:'>';position:absolute;left:0;color:var(--teal);font-size:0.7rem;top:0.05rem;
-}
-.tl-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:0.85rem}
-.tl-group{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:0.95rem}
-.tl-group .small-label{display:block;margin-bottom:0.55rem;color:var(--blue)}
-.tl-group.outcomes .small-label{color:var(--teal)}
-.edu-strip{
-  margin-top:0.5rem;
-  display:grid;grid-template-columns:repeat(4,1fr);gap:0.85rem;
-}
-.edu-item{
-  background:var(--surface);border:1px solid var(--border);border-radius:10px;
-  padding:0.95rem 1rem;
-}
-.edu-item .small-label{display:block;margin-bottom:0.35rem}
-.edu-title{font-size:0.84rem;font-weight:600;color:var(--text);line-height:1.4}
-.edu-meta{font-size:0.74rem;color:var(--text2);margin-top:0.2rem}
-.edu-link{color:var(--blue);text-decoration:none;white-space:nowrap}
-.edu-link:hover{text-decoration:underline}
-.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.career-story{max-width:48rem;font-size:1.05rem;color:var(--text2);line-height:1.75}
+.career-story p + p{margin-top:1rem}
+.exp-row{grid-template-columns:9rem minmax(0,1fr) minmax(0,2fr)}
+.exp-dates{font-family:var(--mono);font-size:.8rem;color:var(--text3);padding-top:.3rem;line-height:1.5}
+.exp-company{font-weight:650;font-size:1.2rem;letter-spacing:-.015em}
+.exp-role{font-size:.84rem;color:var(--blue);margin-top:.3rem}
+.exp-prev{font-size:.8rem;color:var(--text3);margin-top:.4rem}
+.exp-desc{font-size:.94rem;color:var(--text2);line-height:1.6;margin-bottom:1rem}
+.exp-groups{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.exp-group{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem}
+.exp-group .small{display:block;margin-bottom:.6rem;color:var(--blue)}
+.exp-group.outcomes .small{color:var(--teal)}
+.exp-list{display:flex;flex-direction:column;gap:.5rem}
+.edu-strip{margin-top:3rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem}
+.edu-item{padding:1.3rem 1.3rem;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.edu-title{font-weight:650;font-size:.96rem;line-height:1.4;margin-top:.5rem}
+.edu-meta{font-size:.82rem;color:var(--text2);margin-top:.3rem}
+.edu-link{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.edu-link:hover{color:var(--text)}
 
-/* TECHNICAL FLUENCY */
-#fluency{background:var(--bg)}
-.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;margin-top:2.5rem}
-.skill-card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:12px;padding:1.5rem;transition:border-color 0.3s;
-  display:flex;flex-direction:column;gap:0.9rem;
-}
-.skill-card:hover{border-color:var(--border2)}
-.skill-card-header{display:flex;align-items:center;gap:0.75rem}
-.skill-icon{
-  width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;
-  font-family:var(--mono);font-size:0.62rem;font-weight:500;flex-shrink:0;color:var(--text);
-}
-.si-blue{background:rgba(79,142,247,0.14)}
-.si-teal{background:rgba(34,211,200,0.14)}
-.si-violet{background:rgba(167,139,250,0.14)}
-.skill-card-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.95rem;font-weight:700}
-.skill-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
-.sk-tag{
-  font-size:0.72rem;color:var(--text2);padding:0.22rem 0.55rem;
-  background:var(--surface2);border:1px solid var(--border);border-radius:4px;
-}
-.skill-note{font-size:0.76rem;color:var(--text3);line-height:1.55}
-.tools-row{
-  margin-top:1.5rem;display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;
-  padding:1rem 1.25rem;border:1px dashed var(--border2);border-radius:12px;
-}
-.tools-row .small-label{margin-right:0.25rem}
-.tool-tag{
-  font-size:0.72rem;font-family:var(--mono);color:var(--text);
-  padding:0.22rem 0.6rem;border:1px solid var(--border2);border-radius:4px;background:var(--surface);
-}
+/* SKILLS */
+.skill-row{grid-template-columns:4.5rem minmax(0,1fr) minmax(0,2fr)}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem}
+.tag{font-size:.84rem;color:var(--text2);padding:.3rem .7rem;border:1px solid var(--line2);border-radius:999px;background:transparent}
+.skill-note{margin-top:.6rem;font-size:.88rem;color:var(--text3)}
+.tools{margin-top:2.5rem;display:grid;grid-template-columns:9rem minmax(0,1fr);gap:1rem 2rem;align-items:start;padding:1.5rem 2rem;background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.tools .tag{font-family:var(--mono);font-size:.8rem;color:var(--text)}
 
 /* RESEARCH */
-#research{background:var(--bg2)}
-.research-points{
-  list-style:none;
-  display:grid;grid-template-columns:repeat(3,1fr);gap:0.85rem;margin-top:2.25rem;
-}
-.research-point{
-  padding:0.95rem 1rem;border-left:2px solid var(--violet);
-  background:var(--surface);border-radius:0 10px 10px 0;
-}
-.research-point strong{display:block;font-size:0.85rem;color:var(--text);font-weight:600;margin-bottom:0.25rem}
-.research-point span{font-size:0.78rem;color:var(--text2);line-height:1.55;display:block}
+.research-points{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+.research-point{padding:1.4rem 1.5rem;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.research-point strong{display:block;font-size:1.02rem;font-weight:650;margin-bottom:.4rem}
+.research-point span{font-size:.9rem;color:var(--text2);line-height:1.55;display:block}
+.research-block{margin-top:1.2rem}
 
 /* CONTACT */
-#contact{background:var(--bg)}
-.contact-inner{
-  max-width:780px;margin:0 auto;text-align:center;
-  padding:6rem 4rem;
-  position:relative;
-}
-.contact-inner::before{
-  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  width:600px;height:600px;max-width:100%;
-  background:radial-gradient(circle,rgba(79,142,247,0.06) 0%,transparent 70%);
-  pointer-events:none;
-}
-.contact-h2{
-  font-family:'Plus Jakarta Sans',sans-serif;
-  font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800;
-  letter-spacing:-0.03em;line-height:1.2;margin-bottom:1rem;
-}
-.contact-sub{font-size:0.95rem;color:var(--text2);line-height:1.7;max-width:600px;margin:0 auto}
-.contact-info{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin:2rem 0}
-.contact-item{
-  display:flex;align-items:center;gap:0.5rem;
-  font-size:0.83rem;color:var(--text2);
-}
-.contact-item a{color:var(--text2);text-decoration:none;transition:color 0.2s}
-.contact-item a:hover{color:var(--text)}
-.contact-ctas{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+.contact-band{background:var(--blue-strong);color:#fff}
+.contact-band .sec-meta{color:#fff;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45)}
+.contact-h2{font-size:clamp(2.2rem,4.6vw,3.8rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;max-width:22ch}
+.contact-sub{font-size:1.1rem;color:#fff;max-width:40rem;margin-top:1.3rem;line-height:1.65}
+.contact-info{margin-top:2.5rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+.contact-item{padding:1.2rem 1.3rem;background:rgba(255,255,255,.1);border-radius:16px;font-size:.98rem}
+.contact-item .small{display:block;margin-bottom:.3rem;color:#fff}
+.contact-item a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.contact-ctas{margin-top:2.5rem;display:flex;gap:.8rem;flex-wrap:wrap}
+.contact-band .btn-primary{background:#fff;color:var(--blue-ink)}
+.contact-band .btn-primary:hover{background:var(--bg2);color:#fff}
+.contact-band .btn-secondary{color:#fff;border-color:rgba(255,255,255,.5)}
+.contact-band .btn-secondary:hover{border-color:#fff;color:#fff}
 
-/* Footer */
-footer{
-  border-top:1px solid var(--border);
-  padding:1.5rem 4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;
-  font-size:0.75rem;color:var(--text3);position:relative;z-index:1;
-}
-
-/* DIVIDER */
-.section-divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:1.6rem 0;font-size:.82rem;color:var(--text3)}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
 /* RESPONSIVE */
-@media(max-width:1180px){
-  .method-grid{grid-template-columns:repeat(4,1fr)}
-}
-@media(max-width:1024px){
-  nav{padding:0 2rem}
-  .nav-links{gap:1.1rem}
-  .section-wrap{padding:5rem 2rem}
-  #hero{padding:6rem 2rem 4rem}
-  .hero-inner{grid-template-columns:1fr;gap:3rem}
-  .hero-right{height:420px;max-width:520px;margin:0 auto;width:100%}
-  .tl-groups{grid-template-columns:1fr}
-  .outcomes-grid{grid-template-columns:1fr 1fr}
-  .outcome:last-child{grid-column:1/-1}
+@media(max-width:1100px){
+  .wrap{padding:0 2.5rem}
+  .exp-row{grid-template-columns:7rem minmax(0,1fr)}
+  .exp-row > :last-child{grid-column:2}
   .edu-strip{grid-template-columns:1fr 1fr}
   .principles{grid-template-columns:1fr 1fr}
-  .research-points{grid-template-columns:1fr}
-  footer{padding:1.5rem 2rem}
 }
-@media(max-width:860px){
-  .nav-links a{font-size:0.72rem}
-  .nav-links{gap:0.9rem}
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:3rem}
+  .spec-row,.flow-row,.method-row,.skill-row{grid-template-columns:3rem minmax(0,1fr);padding:1.4rem 1.4rem}
+  .spec-row > :nth-child(n+3),.flow-row > :nth-child(n+3),.method-row > :nth-child(n+3),.skill-row > :nth-child(n+3){grid-column:2}
+  .case-body{padding:0 1.2rem 1.4rem}
+  .case-head{padding:1.5rem 1.4rem}
+  .case-item::before{top:auto;bottom:1.2rem;right:1.4rem}
+  .sec-head{grid-template-columns:1fr;gap:1rem}
+  .metric-table .metric-src{display:none}
+}
+@media(max-width:960px){
+  nav#main-nav{padding:0 1.25rem}
+  .nav-toggle{display:flex}
+  .nav-links{position:fixed;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line2);padding:.25rem 1.25rem 1rem;transform:translateY(-120%);visibility:hidden;transition:transform .3s ease,visibility .3s;pointer-events:none;max-height:calc(100vh - 64px);overflow-y:auto;z-index:99}
+  .nav-links.open{transform:translateY(0);visibility:visible;pointer-events:all}
+  .nav-links a{padding:.9rem 0;border-bottom:1px solid var(--line);font-size:.92rem}
+  .nav-cta{margin-top:.8rem;text-align:center;border-radius:999px!important}
 }
 @media(max-width:768px){
-  nav{padding:0 1.25rem;height:60px}
-  .nav-toggle{display:flex}
-  .nav-links{
-    position:fixed;top:60px;left:0;right:0;
-    flex-direction:column;align-items:stretch;gap:0;
-    background:rgba(7,12,26,0.97);backdrop-filter:blur(20px);
-    border-bottom:1px solid var(--border);
-    padding:0.5rem 1.25rem 1.25rem;
-    transform:translateY(calc(-100% - 60px));transition:transform 0.3s ease;
-    pointer-events:none;z-index:99;
-    max-height:calc(100vh - 60px);overflow-y:auto;
-  }
-  .nav-links.open{transform:translateY(0);pointer-events:all}
-  .nav-links a{
-    padding:0.95rem 0;border-bottom:1px solid var(--border);
-    font-size:0.85rem;
-  }
-  .nav-links a:not(.nav-cta).active::after{display:none}
-  .nav-links a:not(.nav-cta).active{color:var(--blue)}
-  .nav-cta{
-    margin-top:0.85rem;text-align:center;
-    padding:0.7rem 1rem;border-radius:6px;
-  }
-  .section-wrap{padding:4rem 1.25rem}
-  #outcomes .section-wrap{padding-top:3.5rem;padding-bottom:3.5rem}
-  #hero{padding:5rem 1.25rem 3rem;min-height:auto}
-  .hero-inner{gap:2.25rem}
-  .hero-right{display:none}
-  .outcomes-grid{grid-template-columns:1fr 1fr}
-  .outcome:last-child{grid-column:1/-1}
-  .systems-grid{grid-template-columns:1fr}
-  .system-card{padding:1.25rem}
-  .method-grid{grid-template-columns:1fr;gap:0.6rem}
-  .method-step{display:grid;grid-template-columns:2rem 1fr;column-gap:0.75rem;row-gap:0.2rem;padding:0.85rem 1rem}
-  .method-num{grid-row:1 / span 2;padding-top:0.15rem}
+  .wrap{padding:0 1.25rem}
+  .sec{padding:4.5rem 0}
+  #hero{padding:7rem 0 3.5rem}
+  .exp-row{grid-template-columns:1fr}
+  .exp-row > :last-child{grid-column:1}
+  .exp-groups{grid-template-columns:1fr}
   .case-grid{grid-template-columns:1fr}
-  .case-head,.case-body{padding-left:1rem;padding-right:1rem}
-  .skills-grid{grid-template-columns:1fr}
-  .timeline{padding-left:1.5rem}
-  .tl-item{padding-left:1.5rem;margin-bottom:2rem}
-  .tl-card,.tl-card.featured{padding:1.25rem 1.3rem}
-  .tl-dot{left:calc(-1.5rem - 6px)}
-  .tl-header{flex-direction:column;align-items:flex-start;gap:0.4rem}
-  .tl-dates{margin-top:0}
-  .contact-inner{padding:4rem 1.25rem}
-  footer{padding:1.5rem 1.25rem;flex-direction:column;gap:0.5rem;text-align:center}
+  .context-grid{grid-template-columns:1fr}
+  .edu-strip{grid-template-columns:1fr}
+  .principles{grid-template-columns:1fr}
+  .research-points{grid-template-columns:1fr}
+  .contact-info{grid-template-columns:1fr}
+  .tools{grid-template-columns:1fr;padding:1.2rem}
+  .entry{grid-template-columns:1fr auto}
+  .entry-desc{display:none}
+  .metric-panel{padding:1.4rem 1.2rem}
+  .metric-val{font-size:1.7rem}
+  footer .wrap{flex-direction:column}
 }
 @media(max-width:480px){
   html{font-size:15px}
-  nav{padding:0 1rem}
-  .nav-logo{font-size:0.95rem}
-  .section-wrap{padding:3.5rem 1.1rem}
-  #hero{padding:4.5rem 1.1rem 2.5rem}
-  .hero-name{font-size:2.2rem}
-  .hero-h1{font-size:1.3rem}
-  .hero-domain{font-size:0.86rem}
-  .hero-domain i{margin:0 0.3rem}
-  .hero-lead{font-size:0.98rem;line-height:1.65}
-  .hero-sub{font-size:0.88rem;line-height:1.65}
-  .hero-tags{gap:0.3rem}
-  .hero-tag{font-size:0.64rem;padding:0.2rem 0.5rem}
-  .hero-ctas{gap:0.6rem;width:100%}
-  .hero-ctas .btn-primary,.hero-ctas .btn-secondary{
-    justify-content:center;flex:1 1 auto;min-width:140px;
-    padding:0.65rem 1rem;font-size:0.82rem;
-  }
-  .hero-ctas .btn-link{width:100%;justify-content:flex-start;margin-top:0.25rem}
-  .outcome{padding:1rem 0.9rem}
-  .outcome-val{font-size:1.75rem}
-  .case-h3{font-size:1.03rem}
-  .case-tags{gap:0.28rem}
-  .case-tag{font-size:0.62rem}
-  .skill-card{padding:1.25rem}
-  .principles{grid-template-columns:1fr}
-  .principle{padding:0.7rem 0.9rem}
-  .edu-strip{grid-template-columns:1fr}
-  .tools-row{padding:0.9rem 1rem}
-  .contact-inner{padding:3.5rem 1.1rem}
-  .contact-info{flex-direction:column;gap:0.85rem;align-items:center;margin:1.5rem 0}
-  .contact-ctas{flex-direction:column;width:100%;gap:0.65rem}
-  .contact-ctas a{justify-content:center;width:100%}
-  footer{padding:1.25rem 1rem;font-size:0.7rem}
+  .hero-name{font-size:3rem}
+  .btn-primary,.btn-secondary{flex:1 1 auto;justify-content:center}
+  .contact-ctas .btn-primary,.contact-ctas .btn-secondary{flex:1 1 auto;justify-content:center}
 }
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{transition:none !important;animation:none !important}
+  *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* HERO VISUAL */
+.hero-visual{margin-top:0}
+.hero-visual svg{width:100%;height:auto;display:block}
+/* RESULTS BAND */
+.results-band{background:var(--blue-strong);color:#fff;border-top:0}
+.results-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.result-stat{padding:2.2rem 1.4rem 2.2rem 0;border-right:1px solid rgba(255,255,255,.28)}
+.result-stat + .result-stat{padding-left:1.4rem}
+.result-stat:last-child{border-right:0}
+.result-num{display:block;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:700;letter-spacing:-.03em;line-height:1;color:#fff}
+.result-txt{display:block;margin-top:.6rem;font-size:.92rem;color:#fff;line-height:1.35}
+/* CHART */
+.chart-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.8rem 2rem;margin-bottom:2rem}
+.chart-title{font-weight:650;font-size:1.05rem;margin-bottom:1.4rem}
+.bar-row{display:grid;grid-template-columns:5rem 1fr 7.5rem;gap:1rem;align-items:center;margin-bottom:.9rem}
+.bar-label{font-family:var(--mono);font-size:.8rem;color:var(--text2)}
+.bar-track{height:44px;background:var(--bg);border-radius:10px;overflow:hidden}
+.bar{height:100%;border-radius:10px}
+.bar-before{background:#33436f}
+.bar-after{background:var(--blue)}
+.bar-val{font-family:var(--mono);font-size:.9rem;color:var(--text);text-align:right}
+.chart-note{font-family:var(--mono);font-size:.78rem;color:var(--text3);margin-top:.8rem}
+@media(max-width:960px){.flow-track{grid-template-columns:1fr 1fr}.flow-track .flow-row::after{display:none}.results-grid{grid-template-columns:1fr 1fr}.result-stat{border-right:0;padding:1.4rem 0}.result-stat + .result-stat{padding-left:0}}
+@media(max-width:768px){.flow-track{grid-template-columns:1fr}.bar-row{grid-template-columns:4.2rem 1fr 6rem}.hero-visual{display:block;max-width:360px;margin:2.5rem auto 0}}
+
+.stage-icon{position:absolute;top:1.3rem;right:1.4rem;color:var(--blue)}
+.flow-row.end .stage-icon{color:#fff}
+.twin{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:0 0 1.6rem}
+.twin-panel{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:.6rem .8rem}
+.twin-panel svg{width:100%;height:auto;display:block}
+.route{margin-top:2.25rem;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.5rem 1.5rem 1rem;overflow-x:auto}
+.route svg{width:100%;min-width:640px;height:auto;display:block}
+@media(max-width:768px){.twin{grid-template-columns:1fr}}
+
+.hl-coral{color:var(--coral)}
+.hl-amber{color:var(--amber)}
+.flow-track .flow-row:nth-child(1) .stage-icon{color:var(--coral)}
+.flow-track .flow-row:nth-child(2) .stage-icon{color:var(--amber)}
+.flow-track .flow-row:nth-child(3) .stage-icon{color:var(--teal)}
+.flow-track .flow-row:nth-child(4) .stage-icon{color:var(--blue)}
+.flow-track .flow-row:nth-child(5) .stage-icon{color:var(--coral)}
+.flow-row.end .stage-icon{color:var(--amber)}
+.flow-track .flow-row:nth-child(1) .req-id{color:var(--coral)}
+.flow-track .flow-row:nth-child(2) .req-id{color:var(--amber)}
+.flow-track .flow-row:nth-child(3) .req-id{color:var(--teal)}
+.flow-track .flow-row:nth-child(5) .req-id{color:var(--coral)}
+#outcomes .metric-val{color:var(--amber)}
+.bar-after{background:var(--amber)}
+.result-stat:nth-child(odd) .result-num{color:#fff}
+.results-band{background:var(--blue-strong);border-bottom:6px solid var(--amber)}
+.principle:nth-child(1){border-top:3px solid var(--coral)}
+.principle:nth-child(2){border-top:3px solid var(--amber)}
+.principle:nth-child(3){border-top:3px solid var(--teal)}
+.principle:nth-child(4){border-top:3px solid var(--blue)}
+.impact-pill{color:var(--amber)}
+.contact-band{background:var(--amber);color:#070c1a}
+.contact-band .sec-meta,.contact-band .contact-h2,.contact-band .small,.contact-band a{color:#070c1a}
+.contact-band .sec-meta{background:rgba(7,12,26,.1);border-color:rgba(7,12,26,.4)}
+.contact-band .btn-primary{background:#070c1a;color:#fff}
+.contact-band .btn-primary:hover{background:#1b2a57;color:#fff}
+.contact-band .btn-secondary{color:#070c1a;border-color:rgba(7,12,26,.55)}
+.contact-band .btn-secondary:hover{border-color:#070c1a;color:#070c1a}
+ .contact-item{background:rgba(7,12,26,.1)}.contact-item .small,.contact-item a,.contact-item span{color:#070c1a}
+.contact-band p,.contact-band .sec-sub,.contact-band .contact-sub{color:#070c1a}
+
+/* calmer: no yellow; coral is the only warm accent */
+.results-band{border-bottom:0}
+.contact-band{background:var(--blue-strong);color:#fff}
+.contact-band .sec-meta,.contact-band .contact-h2,.contact-band .small,.contact-band a,.contact-band p,.contact-band .contact-sub{color:#fff}
+.contact-band .sec-meta{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45)}
+.contact-item{background:rgba(255,255,255,.1)}
+.contact-item .small,.contact-item a,.contact-item span{color:#fff}
+.contact-band .btn-primary{background:#fff;color:var(--blue-ink)}
+.contact-band .btn-primary:hover{background:var(--bg2);color:#fff}
+.contact-band .btn-secondary{color:#fff;border-color:rgba(255,255,255,.5)}
+.contact-band .btn-secondary:hover{border-color:#fff;color:#fff}
+.flow-track .flow-row:nth-child(2) .stage-icon,.flow-track .flow-row:nth-child(2) .req-id{color:var(--blue)}
+.flow-track .flow-row:nth-child(5) .stage-icon,.flow-track .flow-row:nth-child(5) .req-id{color:var(--text2)}
+.flow-row.end .stage-icon{color:#fff}
+
+/* navy + coral: coral is the action color */
+.btn-primary{background:var(--coral);color:#150a07}
+.btn-primary:hover{background:#ff8466;color:#150a07}
+.contact-band{background:#16244d}
+.contact-band .btn-primary{background:var(--coral);color:#150a07}
+.contact-band .btn-primary:hover{background:#ff8466;color:#150a07}
+.results-band{background:#16244d;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.result-num{color:var(--text)}
+.result-stat{border-right-color:rgba(255,255,255,.14)}
+.result-txt{color:var(--text2)}
+.metric-panel,.hero-visual .badge{background:#16244d}
+.flow-track .flow-row{grid-template-columns:1fr}
+.flow-track .flow-row > :nth-child(n+3){grid-column:auto}
+.flow-track .row-title{padding-right:2.4rem}
+@media(max-width:960px){.metric-table th:last-child{display:none}}
 </style>
 </head>
 <body>
 
-<!-- SKIP TO CONTENT — accessibility: lets keyboard/screen-reader users bypass the nav -->
 <a href="#main-content" class="skip-link">Skip to main content</a>
 
-<!-- NAV -->
 <nav id="main-nav" aria-label="Primary navigation">
   <a href="#hero" class="nav-logo">MC<span>.</span>Chia</a>
   <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
@@ -930,6 +648,7 @@ footer{
     <span class="nav-toggle-bar"></span>
   </button>
   <div class="nav-links" id="nav-links">
+    <a href="#flow">Problem to Outcome</a>
     <a href="#what-i-do">What I Do</a>
     <a href="#how-i-work">How I Work</a>
     <a href="#case-studies">Work</a>
@@ -940,245 +659,229 @@ footer{
   </div>
 </nav>
 
-<!-- MAIN CONTENT -->
 <main id="main-content">
 
-<!-- 1. HERO -->
-<section id="hero">
-  <div class="hero-inner">
-    <div class="hero-left">
-      <div class="hero-badge">Open to new opportunities · Singapore</div>
-      <h1 class="hero-name"><span class="hero-name-accent">Ming Cat Chia</span></h1>
-      <p class="hero-domain"><span>Product<i aria-hidden="true">·</i></span> <span>Business Analysis<i aria-hidden="true">·</i></span> <span>Risk Operations<i aria-hidden="true">·</i></span> <span>Technology</span></p>
-      <p class="hero-h1">Business &amp; Technology <em>Transformation Analyst</em></p>
+<!-- HERO -->
+<section id="hero" aria-labelledby="hero-name">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 class="hero-name" id="hero-name">Ming Cat <span class="hl-coral">Chia</span></h1>
+      <p class="hero-role">Business &amp; Technology Transformation Analyst</p>
+      <p class="hero-domain">Product · Business Analysis · Risk Operations · Technology</p>
       <p class="hero-lead">I work across product, business analysis, operations, and risk — turning ambiguous customer and operational problems into requirements, workflows, and decisions that teams can execute and measure.</p>
       <p class="hero-sub">Product Owner / Scrum Master on an NFT marketplace and a B2B API platform, after high-volume fraud and scam investigations at Accenture. I also evaluate LLM outputs in English and Vietnamese — based in Singapore, with a Southeast Asia lens.</p>
-      <div class="hero-tags" aria-label="Focus areas">
-        <span class="hero-tag">Product Ownership</span>
-        <span class="hero-tag">Requirements &amp; UAT</span>
-        <span class="hero-tag">Business Analysis</span>
-        <span class="hero-tag">Trust &amp; Safety</span>
-        <span class="hero-tag">Workflow Transformation</span>
-      </div>
+      <ul class="hero-tags" role="list" aria-label="Focus areas">
+        <li>Product Ownership</li>
+        <li>Requirements &amp; UAT</li>
+        <li>Business Analysis</li>
+        <li>Trust &amp; Safety</li>
+        <li>Workflow Transformation</li>
+      </ul>
       <div class="hero-ctas">
-        <a href="#case-studies" class="btn-primary">View Selected Work</a>
-        <a href="project/uploads/Ming_Cat_Chia_Resume.pdf" download="Ming_Cat_Chia_Resume.pdf" class="btn-secondary">Download Resume</a>
-        <a href="#contact" class="btn-link">Contact Me</a>
+        <a href="project/uploads/Ming_Cat_Chia_Resume.pdf" download="Ming_Cat_Chia_Resume.pdf" class="btn-primary">Download Resume</a>
+        <a href="mailto:chiamingcat@gmail.com" class="btn-secondary">Email Me</a>
+        <a href="#case-studies" class="btn-link">View Selected Work</a>
+      </div>
+      <div class="entries" aria-label="Entry points">
+        <a href="#case-studies" class="entry">
+          <span class="entry-label">For hiring teams</span>
+          <span class="entry-desc">Selected work, experience, and résumé</span>
+          <svg class="entry-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+        </a>
+        <a href="#what-i-do" class="entry">
+          <span class="entry-label">For consulting engagements</span>
+          <span class="entry-desc">Services and how the work runs</span>
+          <svg class="entry-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+        </a>
       </div>
     </div>
-    <div class="hero-right" aria-hidden="true">
-      <div class="hero-canvas">
-        <svg class="hero-connections" viewBox="0 0 520 500" preserveAspectRatio="xMidYMid meet" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0.25">
-          <line x1="110" y1="50" x2="200" y2="160" stroke="url(#grad1)" stroke-width="0.8"/>
-          <line x1="420" y1="70" x2="330" y2="160" stroke="url(#grad1)" stroke-width="0.8"/>
-          <line x1="60" y1="230" x2="130" y2="240" stroke="url(#grad1)" stroke-width="0.8"/>
-          <line x1="460" y1="230" x2="390" y2="240" stroke="url(#grad1)" stroke-width="0.8"/>
-          <line x1="110" y1="440" x2="200" y2="340" stroke="url(#grad1)" stroke-width="0.8"/>
-          <line x1="420" y1="440" x2="330" y2="340" stroke="url(#grad1)" stroke-width="0.8"/>
-          <defs>
-            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" style="stop-color:#4f8ef7"/>
-              <stop offset="100%" style="stop-color:#22d3c8"/>
-            </linearGradient>
-          </defs>
+
+    <div>
+      <div class="hero-visual">
+        <svg viewBox="0 0 440 520" role="img" aria-label="Illustration: scattered customer tickets converge through a diagnosis step into an orderly path that ends in rising results" focusable="false">
+          <circle cx="320" cy="380" r="100" fill="#ff6b4a" opacity=".16"/>
+          <g transform="translate(40 26) rotate(-18)" opacity="1"><rect x="-19" y="-12" width="38" height="24" rx="6" fill="#121b35" stroke="#33436f"/><rect x="-11" y="-4" width="22" height="3" rx="1.5" fill="#edf0f8" opacity=".55"/><rect x="-11" y="3" width="13" height="3" rx="1.5" fill="#edf0f8" opacity=".35"/></g><g transform="translate(112 14) rotate(12)" opacity=".85"><rect x="-19" y="-12" width="38" height="24" rx="6" fill="#8fa3d4" stroke="#8fa3d4"/><rect x="-11" y="-4" width="22" height="3" rx="1.5" fill="#edf0f8" opacity=".55"/><rect x="-11" y="3" width="13" height="3" rx="1.5" fill="#edf0f8" opacity=".35"/></g><g transform="translate(192 34) rotate(-8)" opacity="1"><rect x="-19" y="-12" width="38" height="24" rx="6" fill="#121b35" stroke="#33436f"/><rect x="-11" y="-4" width="22" height="3" rx="1.5" fill="#edf0f8" opacity=".55"/><rect x="-11" y="3" width="13" height="3" rx="1.5" fill="#edf0f8" opacity=".35"/></g><g transform="translate(272 16) rotate(20)" opacity=".7"><rect x="-19" y="-12" width="38" height="24" rx="6" fill="#ff6b4a" stroke="#ff6b4a"/><rect x="-11" y="-4" width="22" height="3" rx="1.5" fill="#edf0f8" opacity=".55"/><rect x="-11" y="3" width="13" height="3" rx="1.5" fill="#edf0f8" opacity=".35"/></g><g transform="translate(352 30) rotate(-14)" opacity="1"><rect x="-19" y="-12" width="38" height="24" rx="6" fill="#121b35" stroke="#33436f"/><rect x="-11" y="-4" width="22" height="3" rx="1.5" fill="#edf0f8" opacity=".55"/><rect x="-11" y="3" width="13" height="3" rx="1.5" fill="#edf0f8" opacity=".35"/></g><g transform="translate(72 88) rotate(10)" opacity="1"><rect x="-19" y="-12" width="38" height="24" rx="6" fill="#121b35" stroke="#33436f"/><rect x="-11" y="-4" width="22" height="3" rx="1.5" fill="#edf0f8" opacity=".55"/><rect x="-11" y="3" width="13" height="3" rx="1.5" fill="#edf0f8" opacity=".35"/></g><g transform="translate(152 74) rotate(-22)" opacity=".85"><rect x="-19" y="-12" width="38" height="24" rx="6" fill="#8fa3d4" stroke="#8fa3d4"/><rect x="-11" y="-4" width="22" height="3" rx="1.5" fill="#edf0f8" opacity=".55"/><rect x="-11" y="3" width="13" height="3" rx="1.5" fill="#edf0f8" opacity=".35"/></g><g transform="translate(236 92) rotate(16)" opacity="1"><rect x="-19" y="-12" width="38" height="24" rx="6" fill="#121b35" stroke="#33436f"/><rect x="-11" y="-4" width="22" height="3" rx="1.5" fill="#edf0f8" opacity=".55"/><rect x="-11" y="3" width="13" height="3" rx="1.5" fill="#edf0f8" opacity=".35"/></g><g transform="translate(316 80) rotate(-10)" opacity=".7"><rect x="-19" y="-12" width="38" height="24" rx="6" fill="#ff6b4a" stroke="#ff6b4a"/><rect x="-11" y="-4" width="22" height="3" rx="1.5" fill="#edf0f8" opacity=".55"/><rect x="-11" y="3" width="13" height="3" rx="1.5" fill="#edf0f8" opacity=".35"/></g><g transform="translate(388 104) rotate(8)" opacity="1"><rect x="-19" y="-12" width="38" height="24" rx="6" fill="#121b35" stroke="#33436f"/><rect x="-11" y="-4" width="22" height="3" rx="1.5" fill="#edf0f8" opacity=".55"/><rect x="-11" y="3" width="13" height="3" rx="1.5" fill="#edf0f8" opacity=".35"/></g><g transform="translate(104 146) rotate(-12)" opacity="1"><rect x="-19" y="-12" width="38" height="24" rx="6" fill="#121b35" stroke="#33436f"/><rect x="-11" y="-4" width="22" height="3" rx="1.5" fill="#edf0f8" opacity=".55"/><rect x="-11" y="3" width="13" height="3" rx="1.5" fill="#edf0f8" opacity=".35"/></g><g transform="translate(184 134) rotate(18)" opacity=".85"><rect x="-19" y="-12" width="38" height="24" rx="6" fill="#8fa3d4" stroke="#8fa3d4"/><rect x="-11" y="-4" width="22" height="3" rx="1.5" fill="#edf0f8" opacity=".55"/><rect x="-11" y="3" width="13" height="3" rx="1.5" fill="#edf0f8" opacity=".35"/></g><g transform="translate(266 150) rotate(-6)" opacity="1"><rect x="-19" y="-12" width="38" height="24" rx="6" fill="#121b35" stroke="#33436f"/><rect x="-11" y="-4" width="22" height="3" rx="1.5" fill="#edf0f8" opacity=".55"/><rect x="-11" y="3" width="13" height="3" rx="1.5" fill="#edf0f8" opacity=".35"/></g><g transform="translate(342 146) rotate(14)" opacity=".7"><rect x="-19" y="-12" width="38" height="24" rx="6" fill="#ff6b4a" stroke="#ff6b4a"/><rect x="-11" y="-4" width="22" height="3" rx="1.5" fill="#edf0f8" opacity=".55"/><rect x="-11" y="3" width="13" height="3" rx="1.5" fill="#edf0f8" opacity=".35"/></g>
+          <path d="M72 104 C72 164 220 174 220 252" stroke="#33436f" stroke-width="1.6" fill="none" opacity="1"/><path d="M152 90 C152 150 220 160 220 252" stroke="#8fa3d4" stroke-width="1.6" fill="none" opacity=".7"/><path d="M236 108 C236 168 220 178 220 252" stroke="#33436f" stroke-width="1.6" fill="none" opacity="1"/><path d="M316 96 C316 156 220 166 220 252" stroke="#ff6b4a" stroke-width="1.6" fill="none" opacity=".7"/><path d="M388 120 C388 180 220 190 220 252" stroke="#33436f" stroke-width="1.6" fill="none" opacity="1"/><path d="M104 162 C104 222 220 232 220 252" stroke="#8fa3d4" stroke-width="1.6" fill="none" opacity=".7"/><path d="M266 166 C266 226 220 236 220 252" stroke="#33436f" stroke-width="1.6" fill="none" opacity="1"/><path d="M342 162 C342 222 220 232 220 252" stroke="#33436f" stroke-width="1.6" fill="none" opacity="1"/>
+          <circle cx="220" cy="270" r="26" fill="#121b35" stroke="#c3cff0" stroke-width="2"/>
+          <circle cx="220" cy="270" r="9" fill="#c3cff0"/>
+          <text x="256" y="266" fill="#edf0f8" font-size="14" font-weight="600" font-family="Schibsted Grotesk, sans-serif">Diagnosis</text>
+          <text x="256" y="283" fill="#8e97b2" font-size="12.5" font-family="Schibsted Grotesk, sans-serif">root cause, not symptom</text>
+          <path d="M190 300V330M220 300V330M250 300V330" stroke="#8fa3d4" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="70" y="390" width="56" height="40" rx="8" fill="#121b35" stroke="#33436f"/><rect x="146" y="360" width="56" height="70" rx="8" fill="#121b35" stroke="#33436f"/><rect x="222" y="330" width="56" height="100" rx="8" fill="#18223f" stroke="#33436f"/><rect x="298" y="300" width="56" height="130" rx="8" fill="#c3cff0"/><path d="M312 330l14-14 14 14" stroke="#070c1a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="30" y="448" width="380" height="64" rx="18" fill="#c3cff0"/>
+          <text x="52" y="490" fill="#070c1a" font-size="32" font-weight="700" font-family="Schibsted Grotesk, sans-serif">37.5%</text>
+          <text x="168" y="485" fill="#070c1a" font-size="14" font-family="Schibsted Grotesk, sans-serif">shorter feature lead time, measured</text>
         </svg>
+      </div>
+    </div>
+  </div>
+</section>
 
-        <!-- Central frame -->
-        <div class="flow-frame">
-          <div class="df-header">
-            <div class="df-dot" style="background:#ff5f57"></div>
-            <div class="df-dot" style="background:#febc2e"></div>
-            <div class="df-dot" style="background:#28c840"></div>
-            <span class="df-title">problem-to-outcome</span>
-          </div>
-          <ol class="flow-steps">
-            <li class="flow-step"><span>01</span>Customer or operational problem</li>
-            <li class="flow-step"><span>02</span>Diagnosis &amp; root cause</li>
-            <li class="flow-step"><span>03</span>Requirements &amp; workflow</li>
-            <li class="flow-step"><span>04</span>Stakeholder alignment</li>
-            <li class="flow-step"><span>05</span>Implementation &amp; UAT</li>
-            <li class="flow-step end"><span>06</span>Adoption &amp; measured outcome</li>
-          </ol>
+<section id="results-band" class="results-band" aria-label="Headline results">
+  <div class="wrap results-grid">
+    <div class="result-stat"><span class="result-num">37.5%</span><span class="result-txt">shorter feature lead time</span></div>
+    <div class="result-stat"><span class="result-num">+20%</span><span class="result-txt">team throughput</span></div>
+    <div class="result-stat"><span class="result-num">+25%</span><span class="result-txt">feature adoption</span></div>
+    <div class="result-stat"><span class="result-num">−30%</span><span class="result-txt">meeting overhead</span></div>
+    <div class="result-stat"><span class="result-num">95%</span><span class="result-txt">decision accuracy in risk review</span></div>
+  </div>
+</section>
+
+<!-- PROBLEM TO OUTCOME -->
+<section id="flow" class="sec" aria-labelledby="flow-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-h2" id="flow-h">Between the <span class="hl-amber">problem</span> and the team that fixes it.</h2>
+      <span class="sec-meta">6 stages · 6 contexts</span>
+    </div>
+    <ol class="spec flow-track" role="list">
+      <li class="spec-row flow-row"><span class="req-id">01</span><svg class="stage-icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 22 20H2z"/><path d="M12 10v4M12 17v.01"/></svg><span class="row-title">Customer or operational problem</span></li>
+      <li class="spec-row flow-row"><span class="req-id">02</span><svg class="stage-icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><span class="row-title">Diagnosis &amp; root cause</span></li>
+      <li class="spec-row flow-row"><span class="req-id">03</span><svg class="stage-icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 2 2 3-3M8 16h8"/></svg><span class="row-title">Requirements &amp; workflow</span></li>
+      <li class="spec-row flow-row"><span class="req-id">04</span><svg class="stage-icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 6h7M7 8.2l4 7.5M17 8.2l-4 7.5"/></svg><span class="row-title">Stakeholder alignment</span></li>
+      <li class="spec-row flow-row"><span class="req-id">05</span><svg class="stage-icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 9-5 9 5v8l-9 5-9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg><span class="row-title">Implementation &amp; UAT</span></li>
+      <li class="spec-row flow-row end"><span class="req-id">06</span><svg class="stage-icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 16l5-5 4 3 6-8"/><path d="M15 6h5v5"/></svg><span class="row-title">Adoption &amp; measured outcome</span></li>
+    </ol>
+    <div class="contexts" aria-label="Contexts this sequence has run in">
+      <div class="contexts-label">Contexts it has run in</div>
+      <div class="context-grid">
+        <div class="context"><span class="context-tag">Customer</span><span class="context-label">Tickets &amp; escalations</span><span class="context-sub">payments · wallets · accounts</span></div>
+        <div class="context"><span class="context-tag">Product</span><span class="context-label">Requirements &amp; UAT</span><span class="context-sub">acceptance criteria · QA</span></div>
+        <div class="context"><span class="context-tag">Operations</span><span class="context-label">Workflow redesign</span><span class="context-sub">ownership · dependencies</span></div>
+        <div class="context"><span class="context-tag">Technology</span><span class="context-label">AI-enabled features</span><span class="context-sub">AI assistant · copyright detection</span></div>
+        <div class="context"><span class="context-tag">Controls</span><span class="context-label">High-volume review</span><span class="context-sub">criteria · evidence · QA</span></div>
+        <div class="context"><span class="context-tag">Region</span><span class="context-label">Southeast Asia</span><span class="context-sub">Singapore · Vietnam</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section id="outcomes" class="sec alt" aria-labelledby="outcomes-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-h2" id="outcomes-h">What <span class="hl-coral">changed.</span></h2>
+      <span class="sec-meta">7 results</span>
+    </div>
+    <p class="sec-sub">A snapshot of results across product delivery, adoption, client onboarding, user research, and risk review.</p>
+    <div class="chart-card" role="img" aria-label="Feature lead time fell from 4 weeks to 2.5 weeks, a 37.5 percent reduction">
+      <div class="chart-title">Feature lead time, requirement to release</div>
+      <div class="twin" aria-hidden="true">
+        <figure class="twin-panel"><svg viewBox="0 0 360 180" focusable="false"><path d="M40 90 110 36 120 144 250 34 190 90 262 146 322 90" stroke="#8e97b2" stroke-width="2" fill="none" opacity=".7"/><path d="M40 90 120 144 190 90 110 36 262 146" stroke="#8e97b2" stroke-width="2" fill="none" opacity=".45" stroke-dasharray="5 5"/><circle cx="40" cy="90" r="11" fill="#121b35" stroke="#8e97b2" stroke-width="2"/><circle cx="110" cy="36" r="11" fill="#121b35" stroke="#8e97b2" stroke-width="2"/><circle cx="120" cy="144" r="11" fill="#121b35" stroke="#8e97b2" stroke-width="2"/><circle cx="190" cy="90" r="11" fill="#121b35" stroke="#8e97b2" stroke-width="2"/><circle cx="250" cy="34" r="11" fill="#121b35" stroke="#8e97b2" stroke-width="2"/><circle cx="262" cy="146" r="11" fill="#121b35" stroke="#8e97b2" stroke-width="2"/><circle cx="322" cy="90" r="11" fill="#121b35" stroke="#8e97b2" stroke-width="2"/><text x="40" y="172" fill="#8e97b2" font-size="14" font-family="Schibsted Grotesk, sans-serif">Before · 4 weeks</text></svg></figure>
+        <figure class="twin-panel"><svg viewBox="0 0 360 180" focusable="false"><path d="M40 90H322" stroke="#8fa3d4" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="90" r="11" fill="#121b35" stroke="#8fa3d4" stroke-width="2"/><circle cx="110" cy="90" r="11" fill="#121b35" stroke="#8fa3d4" stroke-width="2"/><circle cx="180" cy="90" r="11" fill="#121b35" stroke="#8fa3d4" stroke-width="2"/><circle cx="250" cy="90" r="11" fill="#121b35" stroke="#8fa3d4" stroke-width="2"/><circle cx="322" cy="90" r="15" fill="#8fa3d4"/><path d="m315 90 5 5 9-10" stroke="#070c1a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="172" fill="#edf0f8" font-size="14" font-weight="600" font-family="Schibsted Grotesk, sans-serif">After · 2.5 weeks</text></svg></figure>
+      </div>
+      <div class="bar-row"><span class="bar-label">Before</span><div class="bar-track"><div class="bar bar-before" style="width:100%"></div></div><span class="bar-val">4 weeks</span></div>
+      <div class="bar-row"><span class="bar-label">After</span><div class="bar-track"><div class="bar bar-after" style="width:62.5%"></div></div><span class="bar-val">2.5 weeks</span></div>
+      <div class="chart-note">Mintable &amp; Mintology · workflow redesign</div>
+    </div>
+    <table class="metric-table" style="margin-top:2.5rem">
+      <caption class="visually-hidden">All selected outcomes</caption>
+      <thead><tr><th scope="col">Value</th><th scope="col">Outcome and context</th><th scope="col">Source</th></tr></thead>
+      <tbody>
+        <tr><td><span class="metric-val outcome-val">37.5%</span></td><td><div class="metric-label">Shorter feature lead time</div><div class="metric-ctx">4 weeks → 2.5 weeks</div></td><td class="metric-src">Mintable &amp; Mintology</td></tr>
+        <tr><td><span class="metric-val outcome-val">+20%</span></td><td><div class="metric-label">Team throughput</div><div class="metric-ctx">After workflow and prioritisation changes</div></td><td class="metric-src">Mintable &amp; Mintology</td></tr>
+        <tr><td><span class="metric-val outcome-val">+25%</span></td><td><div class="metric-label">Feature adoption</div><div class="metric-ctx">Through onboarding and feedback improvements</div></td><td class="metric-src">Mintable &amp; Mintology</td></tr>
+        <tr><td><span class="metric-val outcome-val">−30%</span></td><td><div class="metric-label">Meeting overhead</div><div class="metric-ctx">By shifting recurring updates async</div></td><td class="metric-src">Mintable &amp; Mintology</td></tr>
+        <tr><td><span class="metric-val outcome-val">4</span></td><td><div class="metric-label">B2B clients onboarded</div><div class="metric-ctx">Casinos, a resort, a gold-trading platform, a marketing agency</div></td><td class="metric-src">Mintology</td></tr>
+        <tr><td><span class="metric-val outcome-val">50</span></td><td><div class="metric-label">User interviews</div><div class="metric-ctx">B2B and B2C; findings shaped docs, UI, and wallet claiming</div></td><td class="metric-src">Mintable &amp; Mintology</td></tr>
+        <tr><td><span class="metric-val outcome-val">95%</span></td><td><div class="metric-label">Decision accuracy in risk review</div><div class="metric-ctx">Across ~700 daily fraud/scam cases</div></td><td class="metric-src">Accenture</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- WHAT I DO -->
+<section id="what-i-do" class="sec" aria-labelledby="what-i-do-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-h2" id="what-i-do-h">Four kinds of work, one loop: problem to measured change.</h2>
+      <span class="sec-meta">4 service areas</span>
+    </div>
+    <p class="sec-sub">Most of my work starts with something a customer, user, or operations team is struggling with — and ends when a change is live, adopted, and measured.</p>
+    <div class="spec" style="margin-top:2.25rem">
+      <div class="spec-row">
+        <span class="req-id">01</span>
+        <div>
+          <h3 class="row-title">Customer Experience &amp; Service Improvement</h3>
         </div>
-
-        <!-- Context cards -->
-        <div class="artifact a1"><span class="art-tag" style="color:var(--teal)">[Customer]</span><span class="art-label">Tickets &amp; escalations</span><span class="art-sub">payments · wallets · accounts</span></div>
-        <div class="artifact a2"><span class="art-tag" style="color:var(--blue)">[Product]</span><span class="art-label">Requirements &amp; UAT</span><span class="art-sub">acceptance criteria · QA</span></div>
-        <div class="artifact a3"><span class="art-tag" style="color:var(--blue)">[Operations]</span><span class="art-label">Workflow redesign</span><span class="art-sub">ownership · dependencies</span></div>
-        <div class="artifact a4"><span class="art-tag" style="color:var(--violet)">[Technology]</span><span class="art-label">AI-enabled features</span><span class="art-sub">AI assistant · copyright detection</span></div>
-        <div class="artifact a5"><span class="art-tag" style="color:var(--teal)">[Controls]</span><span class="art-label">High-volume review</span><span class="art-sub">criteria · evidence · QA</span></div>
-        <div class="artifact a6"><span class="art-tag" style="color:var(--violet)">[Region]</span><span class="art-label">Southeast Asia</span><span class="art-sub">Singapore · Vietnam</span></div>
+        <div class="row-body">Reading customer pain points, recurring friction, escalations, and feedback — then turning those signals into clearer workflows, product fixes, or operational changes, rather than handling the same issue again next week.
+          <span class="proof"><span class="proof-label">In practice</span>L1–L3 B2B and B2C support through Zendesk, root-cause investigations into payment, wallet, and account issues, 50 user interviews, and onboarding docs and FAQs — fed back into product and operations.</span></div>
+      </div>
+      <div class="spec-row">
+        <span class="req-id">02</span>
+        <div><h3 class="row-title">Workflow &amp; Process Transformation</h3></div>
+        <div class="row-body">Mapping how work actually moves, finding the bottlenecks and ownership gaps, redesigning the way of working, and checking whether the new process performs better than the old one.
+          <span class="proof"><span class="proof-label">In practice</span>Redesigned a product delivery workflow end-to-end; documented investigation procedures to make high-volume risk decisions more consistent.</span></div>
+      </div>
+      <div class="spec-row">
+        <span class="req-id">03</span>
+        <div><h3 class="row-title">Product &amp; Technical Translation</h3></div>
+        <div class="row-body">Connecting customer, business, product, and engineering perspectives through requirements, prioritisation, acceptance criteria, UAT, QA, and implementation support.
+          <span class="proof"><span class="proof-label">In practice</span>Owned the marketplace revamp and wallet, notification, and subscription features; defined REST API requirements and a white-label page builder for B2B clients, working day to day with engineering, design, QA, and operations.</span></div>
+      </div>
+      <div class="spec-row">
+        <span class="req-id">04</span>
+        <div><h3 class="row-title">Technology &amp; Operational Readiness</h3></div>
+        <div class="row-body">Helping teams turn a technology-enabled idea into a process people can run: controls, escalation paths, evaluation, documentation, and the adoption work that follows launch.
+          <span class="proof"><span class="proof-label">In practice</span>Designed DMCA copyright detection at mint time and ran scam NFT enforcement and appeals; defined and tested an in-app AI assistant; supported AI-enabled search and copyright detection.</span></div>
       </div>
     </div>
   </div>
 </section>
-
-<div class="section-divider"></div>
-
-<!-- 2. SELECTED OUTCOMES -->
-<section id="outcomes" aria-labelledby="outcomes-h">
-  <div class="section-wrap">
-    <div class="section-label">Selected Outcomes</div>
-    <h2 class="section-h2" id="outcomes-h">What changed.</h2>
-    <p class="section-sub outcomes-sub">A snapshot of results across product delivery, adoption, client onboarding, user research, and risk review.</p>
-    <div class="outcomes-grid">
-      <div class="outcome">
-        <div class="outcome-val">37.5%</div>
-        <div class="outcome-label">Shorter feature lead time</div>
-        <div class="outcome-context">4 weeks → 2.5 weeks</div>
-        <div class="outcome-source">Mintable &amp; Mintology</div>
-      </div>
-      <div class="outcome">
-        <div class="outcome-val">+20%</div>
-        <div class="outcome-label">Team throughput</div>
-        <div class="outcome-context">After workflow and prioritisation changes</div>
-        <div class="outcome-source">Mintable &amp; Mintology</div>
-      </div>
-      <div class="outcome">
-        <div class="outcome-val">+25%</div>
-        <div class="outcome-label">Feature adoption</div>
-        <div class="outcome-context">Through onboarding and feedback improvements</div>
-        <div class="outcome-source">Mintable &amp; Mintology</div>
-      </div>
-      <div class="outcome">
-        <div class="outcome-val">−30%</div>
-        <div class="outcome-label">Meeting overhead</div>
-        <div class="outcome-context">By shifting recurring updates async</div>
-        <div class="outcome-source">Mintable &amp; Mintology</div>
-      </div>
-      <div class="outcome">
-        <div class="outcome-val">4</div>
-        <div class="outcome-label">B2B clients onboarded</div>
-        <div class="outcome-context">Casinos, a resort, a gold-trading platform, a marketing agency</div>
-        <div class="outcome-source">Mintology</div>
-      </div>
-      <div class="outcome">
-        <div class="outcome-val">50</div>
-        <div class="outcome-label">User interviews</div>
-        <div class="outcome-context">B2B and B2C; findings shaped docs, UI, and wallet claiming</div>
-        <div class="outcome-source">Mintable &amp; Mintology</div>
-      </div>
-      <div class="outcome">
-        <div class="outcome-val">95%</div>
-        <div class="outcome-label">Decision accuracy in risk review</div>
-        <div class="outcome-context">Across ~700 daily fraud/scam cases</div>
-        <div class="outcome-source">Accenture</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="section-divider"></div>
-
-<!-- 3. WHAT I DO -->
-<section id="what-i-do" aria-labelledby="what-i-do-h">
-  <div class="section-wrap">
-    <div class="section-label">What I Do</div>
-    <h2 class="section-h2" id="what-i-do-h">Between the problem and the team that fixes it.</h2>
-    <p class="section-sub">Most of my work starts with something a customer, user, or operations team is struggling with — and ends when a change is live, adopted, and measured.</p>
-    <div class="systems-grid">
-      <div class="system-card">
-        <div class="system-num">01</div>
-        <h3 class="system-title">Customer Experience &amp; Service Improvement</h3>
-        <p class="system-desc">Reading customer pain points, recurring friction, escalations, and feedback — then turning those signals into clearer workflows, product fixes, or operational changes, rather than handling the same issue again next week.</p>
-        <p class="system-proof"><span class="small-label">In practice</span>L1–L3 B2B and B2C support through Zendesk, root-cause investigations into payment, wallet, and account issues, 50 user interviews, and onboarding docs and FAQs — fed back into product and operations.</p>
-      </div>
-      <div class="system-card">
-        <div class="system-num">02</div>
-        <h3 class="system-title">Workflow &amp; Process Transformation</h3>
-        <p class="system-desc">Mapping how work actually moves, finding the bottlenecks and ownership gaps, redesigning the way of working, and checking whether the new process performs better than the old one.</p>
-        <p class="system-proof"><span class="small-label">In practice</span>Redesigned a product delivery workflow end-to-end; documented investigation procedures to make high-volume risk decisions more consistent.</p>
-      </div>
-      <div class="system-card">
-        <div class="system-num">03</div>
-        <h3 class="system-title">Product &amp; Technical Translation</h3>
-        <p class="system-desc">Connecting customer, business, product, and engineering perspectives through requirements, prioritisation, acceptance criteria, UAT, QA, and implementation support.</p>
-        <p class="system-proof"><span class="small-label">In practice</span>Owned the marketplace revamp and wallet, notification, and subscription features; defined REST API requirements and a white-label page builder for B2B clients, working day to day with engineering, design, QA, and operations.</p>
-      </div>
-      <div class="system-card">
-        <div class="system-num">04</div>
-        <h3 class="system-title">Technology &amp; Operational Readiness</h3>
-        <p class="system-desc">Helping teams turn a technology-enabled idea into a process people can run: controls, escalation paths, evaluation, documentation, and the adoption work that follows launch.</p>
-        <p class="system-proof"><span class="small-label">In practice</span>Designed DMCA copyright detection at mint time and ran scam NFT enforcement and appeals; defined and tested an in-app AI assistant; supported AI-enabled search and copyright detection.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="section-divider"></div>
 
 <!-- HOW I WORK -->
-<section id="how-i-work" aria-labelledby="how-i-work-h">
-  <div class="section-wrap">
-    <div class="section-label">How I Work</div>
-    <h2 class="section-h2" id="how-i-work-h">From problem to measured change.</h2>
-    <p class="section-sub">The same sequence applies whether the starting point is a pattern in support tickets, a slow delivery process, or a new capability that has to work inside day-to-day operations.</p>
-    <ol class="method-grid">
-      <li class="method-step">
-        <span class="method-num">01</span>
-        <span class="method-title">Problem</span>
-        <span class="method-text">State the customer, user, or operational problem in their terms — before anyone picks a solution.</span>
-      </li>
-      <li class="method-step">
-        <span class="method-num">02</span>
-        <span class="method-title">Constraints</span>
-        <span class="method-text">Clarify what is fixed — timelines, systems, policy, risk — and what is only assumed.</span>
-      </li>
-      <li class="method-step">
-        <span class="method-num">03</span>
-        <span class="method-title">Diagnosis</span>
-        <span class="method-text">Look for patterns in tickets, feedback, QA findings, and process data to find the cause, not the symptom.</span>
-      </li>
-      <li class="method-step">
-        <span class="method-num">04</span>
-        <span class="method-title">Approach</span>
-        <span class="method-text">Turn the diagnosis into requirements, a redesigned workflow, or an operating change, with clear acceptance criteria.</span>
-      </li>
-      <li class="method-step">
-        <span class="method-num">05</span>
-        <span class="method-title">Stakeholders</span>
-        <span class="method-text">Align product, engineering, QA, operations, and support on scope, ownership, and trade-offs.</span>
-      </li>
-      <li class="method-step">
-        <span class="method-num">06</span>
-        <span class="method-title">Execution</span>
-        <span class="method-text">Coordinate delivery through QA, UAT, release, documentation, and handover to the people who run it.</span>
-      </li>
-      <li class="method-step measure">
-        <span class="method-num">07</span>
-        <span class="method-title">Measurement</span>
-        <span class="method-text">Check whether it worked — lead time, throughput, adoption, accuracy, or fewer repeat issues.</span>
-      </li>
+<section id="how-i-work" class="sec" aria-labelledby="how-i-work-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-h2" id="how-i-work-h">From problem to <span class="hl-amber">measured change.</span></h2>
+      <span class="sec-meta">7 steps</span>
+    </div>
+    <p class="sec-sub">The same sequence applies whether the starting point is a pattern in support tickets, a slow delivery process, or a new capability that has to work inside day-to-day operations.</p>
+    <div class="route" role="img" aria-label="Seven-step route from problem to measurement, with an arrow looping back to repeat">
+      <svg viewBox="0 -4 760 174" focusable="false">
+        <defs><marker id="rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#8e97b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+        <path d="M60 90H702" stroke="#33436f" stroke-width="5" stroke-linecap="round"/>
+        <path d="M60 90H702" stroke="#8fa3d4" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+        <path d="M702 62C660 12 100 12 60 62" stroke="#8e97b2" stroke-width="1.6" fill="none" stroke-dasharray="5 6" marker-end="url(#rh)"/>
+        <text x="381" y="12" text-anchor="middle" fill="#8e97b2" font-size="14" font-family="Schibsted Grotesk, sans-serif">measure, learn, repeat</text>
+        <circle cx="60" cy="90" r="12" fill="#070c1a" stroke="#8fa3d4" stroke-width="3"/><text x="60" y="95" text-anchor="middle" fill="#8e97b2" font-size="12.5" font-family="JetBrains Mono, monospace">01</text><text x="60" y="136" text-anchor="middle" fill="#edf0f8" font-size="14" font-weight="500" font-family="Schibsted Grotesk, sans-serif">Problem</text><circle cx="167" cy="90" r="12" fill="#070c1a" stroke="#8fa3d4" stroke-width="3"/><text x="167" y="95" text-anchor="middle" fill="#8e97b2" font-size="12.5" font-family="JetBrains Mono, monospace">02</text><text x="167" y="136" text-anchor="middle" fill="#edf0f8" font-size="14" font-weight="500" font-family="Schibsted Grotesk, sans-serif">Constraints</text><circle cx="274" cy="90" r="12" fill="#070c1a" stroke="#8fa3d4" stroke-width="3"/><text x="274" y="95" text-anchor="middle" fill="#8e97b2" font-size="12.5" font-family="JetBrains Mono, monospace">03</text><text x="274" y="136" text-anchor="middle" fill="#edf0f8" font-size="14" font-weight="500" font-family="Schibsted Grotesk, sans-serif">Diagnosis</text><circle cx="381" cy="90" r="12" fill="#070c1a" stroke="#8fa3d4" stroke-width="3"/><text x="381" y="95" text-anchor="middle" fill="#8e97b2" font-size="12.5" font-family="JetBrains Mono, monospace">04</text><text x="381" y="136" text-anchor="middle" fill="#edf0f8" font-size="14" font-weight="500" font-family="Schibsted Grotesk, sans-serif">Approach</text><circle cx="488" cy="90" r="12" fill="#070c1a" stroke="#8fa3d4" stroke-width="3"/><text x="488" y="95" text-anchor="middle" fill="#8e97b2" font-size="12.5" font-family="JetBrains Mono, monospace">05</text><text x="488" y="136" text-anchor="middle" fill="#edf0f8" font-size="14" font-weight="500" font-family="Schibsted Grotesk, sans-serif">Stakeholders</text><circle cx="595" cy="90" r="12" fill="#070c1a" stroke="#8fa3d4" stroke-width="3"/><text x="595" y="95" text-anchor="middle" fill="#8e97b2" font-size="12.5" font-family="JetBrains Mono, monospace">06</text><text x="595" y="136" text-anchor="middle" fill="#edf0f8" font-size="14" font-weight="500" font-family="Schibsted Grotesk, sans-serif">Execution</text><circle cx="702" cy="90" r="18" fill="#1b2a57"/><path d="m694 90 6 6 11-12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="702" y="140" text-anchor="middle" fill="#edf0f8" font-size="14" font-weight="700" font-family="Schibsted Grotesk, sans-serif">Measurement</text>
+      </svg>
+    </div>
+    <ol class="spec method" role="list" style="margin-top:1.5rem">
+      <li class="spec-row method-row"><span class="req-id">01</span><span class="row-title">Problem</span><span class="row-body">State the customer, user, or operational problem in their terms — before anyone picks a solution.</span></li>
+      <li class="spec-row method-row"><span class="req-id">02</span><span class="row-title">Constraints</span><span class="row-body">Clarify what is fixed — timelines, systems, policy, risk — and what is only assumed.</span></li>
+      <li class="spec-row method-row"><span class="req-id">03</span><span class="row-title">Diagnosis</span><span class="row-body">Look for patterns in tickets, feedback, QA findings, and process data to find the cause, not the symptom.</span></li>
+      <li class="spec-row method-row"><span class="req-id">04</span><span class="row-title">Approach</span><span class="row-body">Turn the diagnosis into requirements, a redesigned workflow, or an operating change, with clear acceptance criteria.</span></li>
+      <li class="spec-row method-row"><span class="req-id">05</span><span class="row-title">Stakeholders</span><span class="row-body">Align product, engineering, QA, operations, and support on scope, ownership, and trade-offs.</span></li>
+      <li class="spec-row method-row"><span class="req-id">06</span><span class="row-title">Execution</span><span class="row-body">Coordinate delivery through QA, UAT, release, documentation, and handover to the people who run it.</span></li>
+      <li class="spec-row method-row measure"><span class="req-id">07</span><span class="row-title">Measurement</span><span class="row-body">Check whether it worked — lead time, throughput, adoption, accuracy, or fewer repeat issues.</span></li>
     </ol>
-    <div style="margin-top:2rem">
-      <div class="small-label">Working principles</div>
-      <div class="principles">
-        <div class="principle">Evidence before opinion</div>
-        <div class="principle">Structure before speed</div>
-        <div class="principle">Ask the right question first</div>
-        <div class="principle">A change counts once people use it</div>
-      </div>
+    <div class="principles-label">Working principles</div>
+    <div class="principles">
+      <div class="principle">Evidence before opinion</div>
+      <div class="principle">Structure before speed</div>
+      <div class="principle">Ask the right question first</div>
+      <div class="principle">A change counts once people use it</div>
     </div>
   </div>
 </section>
 
-<div class="section-divider"></div>
+<!-- SELECTED WORK -->
+<section id="case-studies" class="sec" aria-labelledby="case-studies-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-h2" id="case-studies-h">Case studies: problem, approach, <span class="hl-coral">result.</span></h2>
+      <span class="sec-meta">6 case studies</span>
+    </div>
+    <p class="sec-sub">Six pieces of work across product delivery, a B2B API platform, trust and safety, AI, and high-volume risk operations.</p>
+    <div class="case-accordion" style="margin-top:2.25rem">
 
-<!-- 4. SELECTED WORK (case studies) -->
-<section id="case-studies" aria-labelledby="case-studies-h">
-  <div class="section-wrap">
-    <div class="section-label">Selected Work</div>
-    <h2 class="section-h2" id="case-studies-h">Case studies: problem, approach, result.</h2>
-    <p class="section-sub">Six pieces of work across product delivery, a B2B API platform, trust and safety, AI, and high-volume risk operations.</p>
-    <div class="case-accordion">
-
-      <article class="case-item open case-study-anchor" id="case-workflow">
+      <article class="case-item open case-study-anchor" id="case-workflow" data-id="CS-01">
         <div class="case-head">
-          <div class="case-kicker">Mintable &amp; Mintology · Product delivery</div>
           <h3 class="case-h3">Workflow Transformation: Reducing Feature Lead Time by 37.5%</h3>
           <p class="case-summary">Context: At Mintable &amp; Mintology, feature delivery cycles were slow and inconsistent, with unclear ownership and recurring stakeholder meetings consuming operational time.</p>
           <div class="case-meta">
-            <div class="case-tags"><span class="case-tag blue">Process Improvement</span><span class="case-tag teal">Stakeholder Alignment</span><span class="case-tag">Operating Rhythm</span></div>
+            <div class="case-tags"><span class="case-tag case-org">Mintable &amp; Mintology</span><span class="case-tag">Process Improvement</span><span class="case-tag">Stakeholder Alignment</span><span class="case-tag">Operating Rhythm</span></div>
             <span class="impact-pill">37.5% faster lead time</span>
           </div>
           <button class="case-toggle" aria-expanded="true" aria-controls="case-panel-1">Collapse</button>
@@ -1186,22 +889,21 @@ footer{
         <div class="case-body-wrap" id="case-panel-1">
           <div class="case-body">
             <div class="case-grid">
-              <div class="case-block" style="grid-column:1/-1"><div class="case-label">Problem</div><p class="case-text">Features regularly took 4 weeks from requirement to release, with ownership gaps and repeated status meetings creating delay and rework.</p></div>
+              <div class="case-block wide"><div class="case-label">Problem</div><p class="case-text">Features regularly took 4 weeks from requirement to release, with ownership gaps and repeated status meetings creating delay and rework.</p></div>
               <div class="case-block"><div class="case-label">Diagnosis &amp; Approach</div><div class="case-list"><div class="tl-bullet">Mapped the delivery workflow end-to-end and clarified ownership at each stage</div><div class="tl-bullet">Set sprint priorities with the CEO and CTO every two-week sprint, running Scrum for ~7 developers plus design and QA</div><div class="tl-bullet">Introduced dependency tracking across teams</div><div class="tl-bullet">Moved recurring status updates to async dashboards and reporting</div></div></div>
               <div class="case-block result"><div class="case-label">Measured Result</div><div class="case-list"><div class="tl-bullet">Feature lead time: 4 weeks → 2.5 weeks (37.5%)</div><div class="tl-bullet">Team throughput up 20%</div><div class="tl-bullet">Recurring meeting time down 30%</div></div></div>
-              <div class="case-block" style="grid-column:1/-1"><div class="case-label">Skills Demonstrated</div><p class="case-text">Workflow mapping, process improvement, sprint prioritisation, stakeholder communication, operating rhythm design.</p></div>
+              <div class="case-block wide"><div class="case-label">Skills Demonstrated</div><p class="case-text">Workflow mapping, process improvement, sprint prioritisation, stakeholder communication, operating rhythm design.</p></div>
             </div>
           </div>
         </div>
       </article>
 
-      <article class="case-item case-study-anchor" id="case-api">
+      <article class="case-item case-study-anchor" id="case-api" data-id="CS-02">
         <div class="case-head">
-          <div class="case-kicker">Mintology · B2B API platform</div>
           <h3 class="case-h3">A Turnkey API for B2B Clients: Requirements, UAT, and White-Label Onboarding</h3>
           <p class="case-summary">Context: Mintology gave business clients REST APIs to create custodial wallets, mint NFTs without gas fees, issue claimable NFTs, and verify ownership — so their own end-users could take part without handling blockchain details.</p>
           <div class="case-meta">
-            <div class="case-tags"><span class="case-tag blue">API Requirements</span><span class="case-tag teal">UAT</span><span class="case-tag">Client Onboarding</span></div>
+            <div class="case-tags"><span class="case-tag case-org">Mintology</span><span class="case-tag">API Requirements</span><span class="case-tag">UAT</span><span class="case-tag">Client Onboarding</span></div>
             <span class="impact-pill">4 B2B clients onboarded</span>
           </div>
           <button class="case-toggle" aria-expanded="false" aria-controls="case-panel-4">Expand</button>
@@ -1209,22 +911,21 @@ footer{
         <div class="case-body-wrap" id="case-panel-4">
           <div class="case-body">
             <div class="case-grid">
-              <div class="case-block" style="grid-column:1/-1"><div class="case-label">Problem</div><p class="case-text">Clients needed APIs that behaved predictably in success and failure cases, a clear way to show results to their end-users, and branded pages without building their own front end.</p></div>
+              <div class="case-block wide"><div class="case-label">Problem</div><p class="case-text">Clients needed APIs that behaved predictably in success and failure cases, a clear way to show results to their end-users, and branded pages without building their own front end.</p></div>
               <div class="case-block"><div class="case-label">Approach</div><div class="case-list"><div class="tl-bullet">Defined requirements and acceptance criteria for custodial wallet creation, gasless NFT minting, claimable NFTs, and ownership verification — including success and error behaviour and how outcomes are shown to clients' end-users</div><div class="tl-bullet">Ran UAT with the team and clients, testing through the platform integration</div><div class="tl-bullet">Defined requirements for, tested, and launched a drag-and-drop page builder so clients could brand their own pages while integrating the APIs</div><div class="tl-bullet">Took part in negotiating and closing 4 B2B clients, and led their onboarding with documentation and video guides</div></div></div>
               <div class="case-block result"><div class="case-label">Result</div><div class="case-list"><div class="tl-bullet">4 B2B clients onboarded: casinos, a resort, a gold-trading platform, and a marketing agency</div><div class="tl-bullet">Delivered membership-verification and gift-verification NFT claimable events for these and other clients</div></div></div>
-              <div class="case-block" style="grid-column:1/-1"><div class="case-label">Skills Demonstrated</div><p class="case-text">REST API requirements, acceptance criteria, success and error behaviour, UAT, white-label product definition, client onboarding, technical documentation.</p></div>
+              <div class="case-block wide"><div class="case-label">Skills Demonstrated</div><p class="case-text">REST API requirements, acceptance criteria, success and error behaviour, UAT, white-label product definition, client onboarding, technical documentation.</p></div>
             </div>
           </div>
         </div>
       </article>
 
-      <article class="case-item case-study-anchor" id="case-dmca">
+      <article class="case-item case-study-anchor" id="case-dmca" data-id="CS-03">
         <div class="case-head">
-          <div class="case-kicker">Mintable · Trust &amp; compliance</div>
           <h3 class="case-h3">Turning Copyright Rules into a Product: DMCA Detection at Mint Time</h3>
           <p class="case-summary">Context: On an open NFT marketplace, anyone can mint and list an NFT — including one that uses someone else's copyrighted work.</p>
           <div class="case-meta">
-            <div class="case-tags"><span class="case-tag blue">Policy &amp; Rule Design</span><span class="case-tag teal">Requirements</span><span class="case-tag">UI/UX</span></div>
+            <div class="case-tags"><span class="case-tag case-org">Mintable</span><span class="case-tag">Policy &amp; Rule Design</span><span class="case-tag">Requirements</span><span class="case-tag">UI/UX</span></div>
             <span class="impact-pill muted">Qualitative outcome</span>
           </div>
           <button class="case-toggle" aria-expanded="false" aria-controls="case-panel-5">Expand</button>
@@ -1232,22 +933,21 @@ footer{
         <div class="case-body-wrap" id="case-panel-5">
           <div class="case-body">
             <div class="case-grid">
-              <div class="case-block" style="grid-column:1/-1"><div class="case-label">Problem</div><p class="case-text">Copyright rules had to become something the product could apply consistently at the point of minting, with consequences users could understand.</p></div>
+              <div class="case-block wide"><div class="case-label">Problem</div><p class="case-text">Copyright rules had to become something the product could apply consistently at the point of minting, with consequences users could understand.</p></div>
               <div class="case-block"><div class="case-label">Approach</div><div class="case-list"><div class="tl-bullet">Designed the DMCA copyright detection system that screens NFTs at mint time</div><div class="tl-bullet">Defined the violation rules and the penalties for each</div><div class="tl-bullet">Designed the UI/UX and wrote the acceptance criteria</div><div class="tl-bullet">Tested the system before release, and supported AI-assisted copyright detection through requirements and testing</div></div></div>
               <div class="case-block result"><div class="case-label">Result</div><p class="case-text">Copyright screening moved into the minting flow itself, backed by defined rules and penalties. No outcome metric is shown here; the result is described qualitatively.</p></div>
-              <div class="case-block" style="grid-column:1/-1"><div class="case-label">Skills Demonstrated</div><p class="case-text">Policy and rule design, requirements definition, UI/UX design, acceptance criteria, pre-release testing.</p></div>
+              <div class="case-block wide"><div class="case-label">Skills Demonstrated</div><p class="case-text">Policy and rule design, requirements definition, UI/UX design, acceptance criteria, pre-release testing.</p></div>
             </div>
           </div>
         </div>
       </article>
 
-      <article class="case-item case-study-anchor" id="case-trust">
+      <article class="case-item case-study-anchor" id="case-trust" data-id="CS-04">
         <div class="case-head">
-          <div class="case-kicker">Mintable · Trust &amp; safety</div>
           <h3 class="case-h3">Keeping a Marketplace Trustworthy: Scam NFT Enforcement and Appeals</h3>
           <p class="case-summary">Context: Scam NFTs undermine buyer trust in a marketplace, so enforcement has to be firm — and banned users need a fair route to contest a decision.</p>
           <div class="case-meta">
-            <div class="case-tags"><span class="case-tag blue">Trust &amp; Safety</span><span class="case-tag teal">Enforcement</span><span class="case-tag">Appeals</span></div>
+            <div class="case-tags"><span class="case-tag case-org">Mintable</span><span class="case-tag">Trust &amp; Safety</span><span class="case-tag">Enforcement</span><span class="case-tag">Appeals</span></div>
             <span class="impact-pill muted">Qualitative outcome</span>
           </div>
           <button class="case-toggle" aria-expanded="false" aria-controls="case-panel-6">Expand</button>
@@ -1255,22 +955,21 @@ footer{
         <div class="case-body-wrap" id="case-panel-6">
           <div class="case-body">
             <div class="case-grid">
-              <div class="case-block" style="grid-column:1/-1"><div class="case-label">Problem</div><p class="case-text">Violating NFTs had to be found and removed, and ban decisions had to rest on evidence rather than judgement calls that changed from case to case.</p></div>
+              <div class="case-block wide"><div class="case-label">Problem</div><p class="case-text">Violating NFTs had to be found and removed, and ban decisions had to rest on evidence rather than judgement calls that changed from case to case.</p></div>
               <div class="case-block"><div class="case-label">Approach</div><div class="case-list"><div class="tl-bullet">Reviewed NFT metadata and user reports to identify scams</div><div class="tl-bullet">Removed violating NFTs</div><div class="tl-bullet">Had final say on user bans</div><div class="tl-bullet">Decided emailed ban appeals based on user-submitted evidence</div></div></div>
               <div class="case-block result"><div class="case-label">Result</div><p class="case-text">One evidence-based decision point for removals, bans, and appeals. No outcome metric is shown here; the result is described qualitatively.</p></div>
-              <div class="case-block" style="grid-column:1/-1"><div class="case-label">Skills Demonstrated</div><p class="case-text">Scam detection, evidence review, enforcement decisions, appeals handling, policy application.</p></div>
+              <div class="case-block wide"><div class="case-label">Skills Demonstrated</div><p class="case-text">Scam detection, evidence review, enforcement decisions, appeals handling, policy application.</p></div>
             </div>
           </div>
         </div>
       </article>
 
-      <article class="case-item case-study-anchor" id="case-ai">
+      <article class="case-item case-study-anchor" id="case-ai" data-id="CS-05">
         <div class="case-head">
-          <div class="case-kicker">Mintable · AI product</div>
           <h3 class="case-h3">Defining and Testing a Safe AI Assistant</h3>
           <p class="case-summary">Context: An in-app, text-based AI assistant had to answer users helpfully without giving wrong, unsafe, or off-tone responses.</p>
           <div class="case-meta">
-            <div class="case-tags"><span class="case-tag blue">Product Definition</span><span class="case-tag teal">AI Evaluation</span><span class="case-tag">Acceptance Criteria</span></div>
+            <div class="case-tags"><span class="case-tag case-org">Mintable</span><span class="case-tag">Product Definition</span><span class="case-tag">AI Evaluation</span><span class="case-tag">Acceptance Criteria</span></div>
             <span class="impact-pill muted">Qualitative outcome</span>
           </div>
           <button class="case-toggle" aria-expanded="false" aria-controls="case-panel-7">Expand</button>
@@ -1278,22 +977,21 @@ footer{
         <div class="case-body-wrap" id="case-panel-7">
           <div class="case-body">
             <div class="case-grid">
-              <div class="case-block" style="grid-column:1/-1"><div class="case-label">Problem</div><p class="case-text">The assistant needed a clear definition of what it should do, what it must not do, and how it should sound — before and after it reached users.</p></div>
+              <div class="case-block wide"><div class="case-label">Problem</div><p class="case-text">The assistant needed a clear definition of what it should do, what it must not do, and how it should sound — before and after it reached users.</p></div>
               <div class="case-block"><div class="case-label">Approach</div><div class="case-list"><div class="tl-bullet">Owned the product definition: scope, requirements, and acceptance criteria</div><div class="tl-bullet">Wrote rules for acceptable, unsafe, and off-tone behaviour</div><div class="tl-bullet">Left the technical implementation to the developers</div><div class="tl-bullet">Tested the assistant daily, logging wrong answers, unsafe responses, and tone issues</div></div></div>
               <div class="case-block result"><div class="case-label">Result</div><p class="case-text">A written standard for the assistant's behaviour and a daily testing log the team could act on. No outcome metric is shown here; the result is described qualitatively.</p></div>
-              <div class="case-block" style="grid-column:1/-1"><div class="case-label">Skills Demonstrated</div><p class="case-text">AI product definition, behaviour rules, acceptance criteria, LLM output evaluation, structured testing.</p></div>
+              <div class="case-block wide"><div class="case-label">Skills Demonstrated</div><p class="case-text">AI product definition, behaviour rules, acceptance criteria, LLM output evaluation, structured testing.</p></div>
             </div>
           </div>
         </div>
       </article>
 
-      <article class="case-item case-study-anchor" id="case-risk">
+      <article class="case-item case-study-anchor" id="case-risk" data-id="CS-06">
         <div class="case-head">
-          <div class="case-kicker">Accenture · Risk operations</div>
           <h3 class="case-h3">Risk Operations: Consistent, Evidence-Based Decisions at High Volume</h3>
           <p class="case-summary">Context: At Accenture, I investigated approximately 700 fraud and scam cases daily for a global platform, where every decision had to follow defined criteria and hold up to QA review.</p>
           <div class="case-meta">
-            <div class="case-tags"><span class="case-tag blue">Operational Risk</span><span class="case-tag teal">Quality &amp; Controls</span><span class="case-tag">Root Cause Analysis</span></div>
+            <div class="case-tags"><span class="case-tag case-org">Accenture</span><span class="case-tag">Operational Risk</span><span class="case-tag">Quality &amp; Controls</span><span class="case-tag">Root Cause Analysis</span></div>
             <span class="impact-pill">95% decision accuracy</span>
           </div>
           <button class="case-toggle" aria-expanded="false" aria-controls="case-panel-2">Expand</button>
@@ -1301,49 +999,48 @@ footer{
         <div class="case-body-wrap" id="case-panel-2">
           <div class="case-body">
             <div class="case-grid">
-              <div class="case-block" style="grid-column:1/-1"><div class="case-label">Problem</div><p class="case-text">High case volume made it easy for genuine fraud and scam patterns and recurring risk signals to be missed or handled inconsistently across investigators.</p></div>
+              <div class="case-block wide"><div class="case-label">Problem</div><p class="case-text">High case volume made it easy for genuine fraud and scam patterns and recurring risk signals to be missed or handled inconsistently across investigators.</p></div>
               <div class="case-block"><div class="case-label">Approach</div><div class="case-list"><div class="tl-bullet">Reviewed case evidence against documented criteria, applying policy interpretation to each decision</div><div class="tl-bullet">Tracked recurring behavioural patterns and risk indicators</div><div class="tl-bullet">Flagged emerging risk trends for team visibility</div></div></div>
               <div class="case-block result"><div class="case-label">Process Improvement &amp; Result</div><p class="case-text">Identified workflow improvements and documented investigation procedures and regional risk trends, improving consistency and training quality across the team while maintaining 95% decision accuracy.</p></div>
-              <div class="case-block" style="grid-column:1/-1"><div class="case-label">Skills Demonstrated</div><p class="case-text">Risk signal analysis, evidence review against defined criteria, root cause analysis, documentation discipline.</p></div>
+              <div class="case-block wide"><div class="case-label">Skills Demonstrated</div><p class="case-text">Risk signal analysis, evidence review against defined criteria, root cause analysis, documentation discipline.</p></div>
             </div>
           </div>
         </div>
       </article>
 
     </div>
-    <p class="section-sub" style="margin-top:1.75rem">Research work, including a Southeast Asia market note, is under <a href="#research" class="btn-link">Research &amp; Strategic Analysis</a>.</p>
+    <p class="sec-sub" style="margin-top:1.75rem">Research work, including a Southeast Asia market note, is under <a href="#research" class="btn-link">Research &amp; Strategic Analysis</a>.</p>
   </div>
 </section>
 
-<div class="section-divider"></div>
+<!-- EXPERIENCE -->
+<section id="experience" class="sec" aria-labelledby="experience-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-h2" id="experience-h">From customer operations to <span class="hl-amber">product delivery.</span></h2>
+      <span class="sec-meta">6 roles</span>
 
-<!-- 5. EXPERIENCE -->
-<section id="experience" aria-labelledby="experience-h">
-  <div class="section-wrap">
-    <div class="section-label">Experience</div>
-    <h2 class="section-h2" id="experience-h">From customer operations to product delivery.</h2>
+    </div>
     <div class="career-story">
       <p>My career has moved across customer operations, QA, growth, risk, and product delivery. That range taught me to work a problem from several sides: understanding what the customer or user is experiencing, translating it into requirements, coordinating the teams who deliver the change, and measuring whether it worked.</p>
       <p>A degree in Information Technology (Cyber Security &amp; Forensics) shaped how I treat evidence and root causes; psychology research training shaped how I read behaviour and synthesise findings.</p>
     </div>
-    <div class="timeline">
 
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-card featured">
-          <div class="tl-header">
-            <div>
-              <div class="tl-company">Mintable &amp; Mintology</div>
-              <div class="tl-role">Product Owner / Scrum Master</div>
-              <div class="tl-prev">Previously at the same company: Customer Support · QA · Community Management · User Growth</div>
-            </div>
-            <div class="tl-dates">Mar 2022 – Jul 2026</div>
-          </div>
-          <p class="tl-desc">Started close to customers — support, QA, community management, and user growth — and moved into product ownership across three concurrent products, including Mintable, an NFT marketplace where users mint and list NFTs and every new account gets a custodial wallet automatically, and Mintology, a B2B API platform for business clients. The through-line: taking what customers, clients, and operations teams were running into and turning it into changes the product and engineering teams could ship.</p>
-          <div class="tl-groups">
-            <div class="tl-group">
-              <span class="small-label">Product ownership</span>
-              <div class="tl-bullets">
+    <div class="spec" style="margin-top:3rem">
+
+      <div class="spec-row exp-row">
+        <div class="exp-dates">Mar 2022 –<br>Jul 2026</div>
+        <div>
+          <div class="exp-company">Mintable &amp; Mintology</div>
+          <div class="exp-role">Product Owner / Scrum Master</div>
+          <div class="exp-prev">Previously at the same company: Customer Support · QA · Community Management · User Growth</div>
+        </div>
+        <div>
+          <p class="exp-desc">Started close to customers — support, QA, community management, and user growth — and moved into product ownership across three concurrent products, including Mintable, an NFT marketplace where users mint and list NFTs and every new account gets a custodial wallet automatically, and Mintology, a B2B API platform for business clients. The through-line: taking what customers, clients, and operations teams were running into and turning it into changes the product and engineering teams could ship.</p>
+          <div class="exp-groups">
+            <div class="exp-group">
+              <span class="small">Product ownership</span>
+              <div class="exp-list">
                 <div class="tl-bullet">Owned the end-to-end revamp of the Mintable marketplace, plus custodial wallet creation at sign-up, the wallet claiming flow, notifications, and user-controlled email subscription settings (marketing, sales, updates, newsletters)</div>
                 <div class="tl-bullet">Set sprint priorities with the CEO and CTO every two-week sprint and ran Scrum for ~7 developers plus design and QA; wrote user stories, acceptance criteria, and test cases for 10+ features</div>
                 <div class="tl-bullet">Mapped delivery bottlenecks and redesigned the workflow — feature lead time down from 4 weeks to 2.5 weeks, throughput up 20%, recurring meeting time down 30% with structured async reporting</div>
@@ -1352,9 +1049,9 @@ footer{
                 <div class="tl-bullet">Managed up to 8 external marketing vendors at once</div>
               </div>
             </div>
-            <div class="tl-group">
-              <span class="small-label">Mintology B2B API platform</span>
-              <div class="tl-bullets">
+            <div class="exp-group">
+              <span class="small">Mintology B2B API platform</span>
+              <div class="exp-list">
                 <div class="tl-bullet">Defined REST API requirements and acceptance criteria for custodial wallet creation, gasless NFT minting, claimable NFTs, and ownership verification, including success and error behaviour and how outcomes are shown to clients' end-users</div>
                 <div class="tl-bullet">Ran UAT with the team and clients, testing through the platform integration</div>
                 <div class="tl-bullet">Defined requirements for, tested, and launched a drag-and-drop page builder so clients could brand their own pages while integrating the APIs</div>
@@ -1362,9 +1059,9 @@ footer{
                 <div class="tl-bullet">Delivered membership-verification and gift-verification NFT claimable events for these and other clients</div>
               </div>
             </div>
-            <div class="tl-group">
-              <span class="small-label">Customer &amp; user experience</span>
-              <div class="tl-bullets">
+            <div class="exp-group">
+              <span class="small">Customer &amp; user experience</span>
+              <div class="exp-list">
                 <div class="tl-bullet">Ran 50 user interviews (B2B and B2C) and 4 client interviews; findings drove improvements to documentation, UI, and the wallet claiming flow</div>
                 <div class="tl-bullet">Ran a small A/B usability trial of the old and new platform with 20 users in split groups, comparing sign-up, docs navigation, minting, and ownership verification through sign-up and mint tracking and a feedback form</div>
                 <div class="tl-bullet">Handled L1–L3 B2B and B2C support across onboarding sessions, video consultations, email, and Zendesk, with auto-answer bots, macros, and a 3-business-day target for complex cases; turned recurring issues (e.g. wrong chain selected in MetaMask) into product fixes</div>
@@ -1372,9 +1069,9 @@ footer{
                 <div class="tl-bullet">Authored all onboarding documentation, FAQs, and user guides across four products, revised from user feedback and product changes</div>
               </div>
             </div>
-            <div class="tl-group outcomes">
-              <span class="small-label">Trust, quality &amp; AI</span>
-              <div class="tl-bullets">
+            <div class="exp-group outcomes">
+              <span class="small">Trust, quality &amp; AI</span>
+              <div class="exp-list">
                 <div class="tl-bullet">Designed the DMCA copyright detection system that screens NFTs at mint time: violation rules, penalties, UI/UX, and acceptance criteria; tested before release</div>
                 <div class="tl-bullet">Enforced against scam NFTs: reviewed metadata and user reports, removed violating NFTs, had final say on user bans, and decided emailed ban appeals based on user-submitted evidence</div>
                 <div class="tl-bullet">Supported AI-powered search and AI-assisted copyright detection through requirements and testing</div>
@@ -1385,36 +1082,28 @@ footer{
         </div>
       </div>
 
-      <div class="tl-item">
-        <div class="tl-dot" style="border-color:var(--violet)"></div>
-        <div class="tl-card">
-          <div class="tl-header">
-            <div>
-              <div class="tl-company">Freelance</div>
-              <div class="tl-role" style="color:var(--violet)">AI Evaluation (English &amp; Vietnamese)</div>
-            </div>
-            <div class="tl-dates">2024 – Present</div>
-          </div>
-          <div class="tl-bullets">
-            <div class="tl-bullet">Evaluate LLM responses against quality criteria, including whether AI systems correctly detect scam cases</div>
-            <div class="tl-bullet">Assess text and audio outputs for language accuracy, tone, and cultural fit</div>
-            <div class="tl-bullet">Analyse misclassified cases to find recurring failure patterns</div>
-          </div>
+      <div class="spec-row exp-row">
+        <div class="exp-dates">2024 –<br>Present</div>
+        <div>
+          <div class="exp-company">Freelance</div>
+          <div class="exp-role">AI Evaluation (English &amp; Vietnamese)</div>
+        </div>
+        <div class="exp-list">
+          <div class="tl-bullet">Evaluate LLM responses against quality criteria, including whether AI systems correctly detect scam cases</div>
+          <div class="tl-bullet">Assess text and audio outputs for language accuracy, tone, and cultural fit</div>
+          <div class="tl-bullet">Analyse misclassified cases to find recurring failure patterns</div>
         </div>
       </div>
 
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-card">
-          <div class="tl-header">
-            <div>
-              <div class="tl-company">Accenture</div>
-              <div class="tl-role">Risk Operations Analyst</div>
-            </div>
-            <div class="tl-dates">Dec 2020 – Feb 2022</div>
-          </div>
-          <p class="tl-desc">High-volume fraud and scam investigations for a global platform — a controlled environment where each decision followed defined criteria, rested on the evidence, and was checked through QA.</p>
-          <div class="tl-bullets">
+      <div class="spec-row exp-row">
+        <div class="exp-dates">Dec 2020 –<br>Feb 2022</div>
+        <div>
+          <div class="exp-company">Accenture</div>
+          <div class="exp-role">Risk Operations Analyst</div>
+        </div>
+        <div>
+          <p class="exp-desc">High-volume fraud and scam investigations for a global platform — a controlled environment where each decision followed defined criteria, rested on the evidence, and was checked through QA.</p>
+          <div class="exp-list">
             <div class="tl-bullet">Investigated approximately 700 fraud and scam cases daily while maintaining 95% decision accuracy against compliance and evidentiary standards</div>
             <div class="tl-bullet">Analysed behavioural patterns, risk indicators, and fraud signals to identify root causes and recurring investigation trends</div>
             <div class="tl-bullet">Applied policy interpretation to reach consistent, evidence-based case decisions</div>
@@ -1424,80 +1113,64 @@ footer{
         </div>
       </div>
 
-      <div class="tl-item">
-        <div class="tl-dot" style="border-color:var(--violet)"></div>
-        <div class="tl-card">
-          <div class="tl-header">
-            <div>
-              <div class="tl-company">Student Coin</div>
-              <div class="tl-role" style="color:var(--violet)">Community &amp; Operations Manager</div>
-            </div>
-            <div class="tl-dates">Nov 2020 – Sep 2021</div>
-          </div>
-          <div class="tl-bullets">
-            <div class="tl-bullet">Managed 27 international user communities for an early-stage crypto startup, increasing active participation by 40%</div>
-            <div class="tl-bullet">Supervised and trained 20 moderators; wrote community guidelines, FAQs, and escalation workflows so user questions were handled consistently</div>
-            <div class="tl-bullet">Gathered user and community feedback to inform product communication, trust-building, and engagement</div>
-          </div>
+      <div class="spec-row exp-row">
+        <div class="exp-dates">Nov 2020 –<br>Sep 2021</div>
+        <div>
+          <div class="exp-company">Student Coin</div>
+          <div class="exp-role">Community &amp; Operations Manager</div>
+        </div>
+        <div class="exp-list">
+          <div class="tl-bullet">Managed 27 international user communities for an early-stage crypto startup, increasing active participation by 40%</div>
+          <div class="tl-bullet">Supervised and trained 20 moderators; wrote community guidelines, FAQs, and escalation workflows so user questions were handled consistently</div>
+          <div class="tl-bullet">Gathered user and community feedback to inform product communication, trust-building, and engagement</div>
         </div>
       </div>
 
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-card">
-          <div class="tl-header">
-            <div>
-              <div class="tl-company">KOSH Consulting Group</div>
-              <div class="tl-role">Analyst Intern</div>
-            </div>
-            <div class="tl-dates">Oct 2020 – Jan 2021</div>
-          </div>
-          <div class="tl-bullets">
-            <div class="tl-bullet">Led the Vietnam Norming Project, attracting 150+ sign-ups in 3 days through targeted participant outreach and research design</div>
-            <div class="tl-bullet">Covered research planning, participant outreach, and user-behaviour analysis, applying psychology research training to interpret the findings</div>
-          </div>
+      <div class="spec-row exp-row">
+        <div class="exp-dates">Oct 2020 –<br>Jan 2021</div>
+        <div>
+          <div class="exp-company">KOSH Consulting Group</div>
+          <div class="exp-role">Analyst Intern</div>
+        </div>
+        <div class="exp-list">
+          <div class="tl-bullet">Led the Vietnam Norming Project, attracting 150+ sign-ups in 3 days through targeted participant outreach and research design</div>
+          <div class="tl-bullet">Covered research planning, participant outreach, and user-behaviour analysis, applying psychology research training to interpret the findings</div>
         </div>
       </div>
 
-      <div class="tl-item">
-        <div class="tl-dot" style="border-color:var(--teal)"></div>
-        <div class="tl-card">
-          <div class="tl-header">
-            <div>
-              <div class="tl-company">Bain &amp; Company</div>
-              <div class="tl-role" style="color:var(--teal)">Translator / Data Analyst / Literature Review Support</div>
-            </div>
-            <div class="tl-dates">May 2020 – Oct 2020</div>
-          </div>
-          <div class="tl-bullets">
-            <div class="tl-bullet">Conducted literature reviews for consulting projects serving Vietnamese companies</div>
-            <div class="tl-bullet">Translated project materials from Vietnamese to English and English to Vietnamese</div>
-            <div class="tl-bullet">Analysed data to support consulting project teams</div>
-          </div>
+      <div class="spec-row exp-row">
+        <div class="exp-dates">May 2020 –<br>Oct 2020</div>
+        <div>
+          <div class="exp-company">Bain &amp; Company</div>
+          <div class="exp-role">Translator / Data Analyst / Literature Review Support</div>
+        </div>
+        <div class="exp-list">
+          <div class="tl-bullet">Conducted literature reviews for consulting projects serving Vietnamese companies</div>
+          <div class="tl-bullet">Translated project materials from Vietnamese to English and English to Vietnamese</div>
+          <div class="tl-bullet">Analysed data to support consulting project teams</div>
         </div>
       </div>
 
     </div>
 
-    <div class="small-label" style="margin-top:0.5rem;margin-bottom:0.75rem">Education, certification &amp; languages</div>
     <div class="edu-strip">
       <div class="edu-item">
-        <span class="small-label">Degree</span>
+        <span class="small">Degree</span>
         <div class="edu-title">Bachelor of Information Technology (Cyber Security &amp; Forensics)</div>
         <div class="edu-meta">Murdoch University Singapore · Feb 2025</div>
       </div>
       <div class="edu-item">
-        <span class="small-label">Diploma</span>
+        <span class="small">Diploma</span>
         <div class="edu-title">Diploma in Psychology</div>
         <div class="edu-meta">Temasek Polytechnic · Feb 2021 · incl. research methodology</div>
       </div>
       <div class="edu-item">
-        <span class="small-label">Certification</span>
+        <span class="small">Certification</span>
         <div class="edu-title">Professional Scrum Product Owner I</div>
         <div class="edu-meta">Scrum.org · Oct 2025 · <a href="https://www.credly.com/badges/c8712244-c188-45f2-823c-64c4f0594481" target="_blank" rel="noopener noreferrer" class="edu-link">Verify on Credly<span class="visually-hidden"> (opens in a new tab)</span></a></div>
       </div>
       <div class="edu-item">
-        <span class="small-label">Languages</span>
+        <span class="small">Languages</span>
         <div class="edu-title">Vietnamese (native), English (fluent)</div>
         <div class="edu-meta">Based in Singapore</div>
       </div>
@@ -1505,145 +1178,108 @@ footer{
   </div>
 </section>
 
-<div class="section-divider"></div>
-
-<!-- 6. TECHNICAL FLUENCY -->
-<section id="fluency" aria-labelledby="fluency-h">
-  <div class="section-wrap">
-    <div class="section-label">Technical Fluency</div>
-    <h2 class="section-h2" id="fluency-h">Enough depth to work directly with technical teams.</h2>
-    <p class="section-sub">I write requirements engineers can build against, test what they ship, read the data that shows whether it worked, and understand how AI-enabled features behave once they reach real users and operations teams.</p>
-    <div class="skills-grid">
-
-      <div class="skill-card">
-        <div class="skill-card-header">
-          <div class="skill-icon si-blue">PRD</div>
-          <h3 class="skill-card-title">Product &amp; Delivery</h3>
-        </div>
-        <div class="skill-tags">
-          <span class="sk-tag">Requirements definition</span><span class="sk-tag">User stories</span>
-          <span class="sk-tag">Acceptance criteria</span><span class="sk-tag">UAT</span>
-          <span class="sk-tag">QA &amp; test coordination</span><span class="sk-tag">Backlog prioritisation</span>
-          <span class="sk-tag">Release &amp; deployment workflows</span><span class="sk-tag">Scrum delivery</span>
-          <span class="sk-tag">REST API requirements (success &amp; error behaviour)</span><span class="sk-tag">User interviews</span>
-          <span class="sk-tag">A/B usability testing</span>
-        </div>
-      </div>
-
-      <div class="skill-card">
-        <div class="skill-card-header">
-          <div class="skill-icon si-teal">OPS</div>
-          <h3 class="skill-card-title">Customer, Risk &amp; Operational Analysis</h3>
-        </div>
-        <div class="skill-tags">
-          <span class="sk-tag">Customer pain-point analysis</span><span class="sk-tag">Escalation analysis</span>
-          <span class="sk-tag">Incident analysis</span><span class="sk-tag">Root cause analysis</span>
-          <span class="sk-tag">Workflow &amp; process mapping</span><span class="sk-tag">Criteria-based review</span>
-          <span class="sk-tag">Risk signal analysis</span><span class="sk-tag">Policy &amp; rule design</span>
-          <span class="sk-tag">Enforcement &amp; appeals workflows</span><span class="sk-tag">Help-centre content</span>
-        </div>
-      </div>
-
-      <div class="skill-card">
-        <div class="skill-card-header">
-          <div class="skill-icon si-blue">DATA</div>
-          <h3 class="skill-card-title">Data &amp; Workflow</h3>
-        </div>
-        <div class="skill-tags">
-          <span class="sk-tag">SQL</span><span class="sk-tag">Product analytics</span>
-          <span class="sk-tag">Adoption tracking</span><span class="sk-tag">Dashboards &amp; async reporting</span>
-          <span class="sk-tag">Workflow integration</span><span class="sk-tag">Dependency tracking</span>
-        </div>
-      </div>
-
-      <div class="skill-card">
-        <div class="skill-card-header">
-          <div class="skill-icon si-violet">EVAL</div>
-          <h3 class="skill-card-title">AI Systems &amp; Evaluation</h3>
-        </div>
-        <div class="skill-tags">
-          <span class="sk-tag">LLM output evaluation</span><span class="sk-tag">Misclassification analysis</span>
-          <span class="sk-tag">Behaviour rules (acceptable / unsafe / off-tone)</span><span class="sk-tag">Text &amp; audio output review (EN / VI)</span>
-          <span class="sk-tag">Human-in-the-loop workflows</span><span class="sk-tag">Prompt / system behaviour analysis</span>
-        </div>
-        <p class="skill-note">From the product and evaluation side — how AI-enabled features are specified, tested, reviewed, and fitted into existing workflows.</p>
-      </div>
-
+<!-- TECHNICAL FLUENCY -->
+<section id="fluency" class="sec" aria-labelledby="fluency-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-h2" id="fluency-h">Enough depth to work directly with technical teams.</h2>
+      <span class="sec-meta">4 skill groups</span>
     </div>
-    <div class="tools-row">
-      <span class="small-label">Tools</span>
-      <span class="tool-tag">Jira</span><span class="tool-tag">ClickUp</span><span class="tool-tag">Qase</span><span class="tool-tag">Zendesk</span>
-      <span class="tool-tag">Miro</span><span class="tool-tag">Figma</span><span class="tool-tag">SQL</span>
-      <span class="tool-tag">Google Analytics</span><span class="tool-tag">Looker Studio</span><span class="tool-tag">Excel</span>
+    <p class="sec-sub">I write requirements engineers can build against, test what they ship, read the data that shows whether it worked, and understand how AI-enabled features behave once they reach real users and operations teams.</p>
+    <div class="spec" style="margin-top:2.25rem">
+      <div class="spec-row skill-row">
+        <span class="req-id">PRD</span>
+        <h3 class="row-title">Product &amp; Delivery</h3>
+        <div class="tags">
+          <span class="tag">Requirements definition</span><span class="tag">User stories</span><span class="tag">Acceptance criteria</span><span class="tag">UAT</span><span class="tag">QA &amp; test coordination</span><span class="tag">Backlog prioritisation</span><span class="tag">Release &amp; deployment workflows</span><span class="tag">Scrum delivery</span><span class="tag">REST API requirements (success &amp; error behaviour)</span><span class="tag">User interviews</span><span class="tag">A/B usability testing</span>
+        </div>
+      </div>
+      <div class="spec-row skill-row">
+        <span class="req-id">OPS</span>
+        <h3 class="row-title">Customer, Risk &amp; Operational Analysis</h3>
+        <div class="tags">
+          <span class="tag">Customer pain-point analysis</span><span class="tag">Escalation analysis</span><span class="tag">Incident analysis</span><span class="tag">Root cause analysis</span><span class="tag">Workflow &amp; process mapping</span><span class="tag">Criteria-based review</span><span class="tag">Risk signal analysis</span><span class="tag">Policy &amp; rule design</span><span class="tag">Enforcement &amp; appeals workflows</span><span class="tag">Help-centre content</span>
+        </div>
+      </div>
+      <div class="spec-row skill-row">
+        <span class="req-id">DATA</span>
+        <h3 class="row-title">Data &amp; Workflow</h3>
+        <div class="tags">
+          <span class="tag">SQL</span><span class="tag">Product analytics</span><span class="tag">Adoption tracking</span><span class="tag">Dashboards &amp; async reporting</span><span class="tag">Workflow integration</span><span class="tag">Dependency tracking</span>
+        </div>
+      </div>
+      <div class="spec-row skill-row">
+        <span class="req-id">EVAL</span>
+        <div>
+          <h3 class="row-title">AI Systems &amp; Evaluation</h3>
+          <p class="skill-note">From the product and evaluation side — how AI-enabled features are specified, tested, reviewed, and fitted into existing workflows.</p>
+        </div>
+        <div class="tags">
+          <span class="tag">LLM output evaluation</span><span class="tag">Misclassification analysis</span><span class="tag">Behaviour rules (acceptable / unsafe / off-tone)</span><span class="tag">Text &amp; audio output review (EN / VI)</span><span class="tag">Human-in-the-loop workflows</span><span class="tag">Prompt / system behaviour analysis</span>
+        </div>
+      </div>
     </div>
-    <div class="tools-row" style="margin-top:0.75rem">
-      <span class="small-label">AI tools</span>
-      <span class="tool-tag">ChatGPT</span><span class="tool-tag">Claude</span><span class="tool-tag">Gemini</span><span class="tool-tag">Grok</span>
+    <div class="tools">
+      <span class="small">Tools</span>
+      <div class="tags"><span class="tag">Jira</span><span class="tag">ClickUp</span><span class="tag">Qase</span><span class="tag">Zendesk</span><span class="tag">Miro</span><span class="tag">Figma</span><span class="tag">SQL</span><span class="tag">Google Analytics</span><span class="tag">Looker Studio</span><span class="tag">Excel</span></div>
+      <span class="small">AI tools</span>
+      <div class="tags"><span class="tag">ChatGPT</span><span class="tag">Claude</span><span class="tag">Gemini</span><span class="tag">Grok</span></div>
     </div>
   </div>
 </section>
 
-<div class="section-divider"></div>
-
-<!-- 7. RESEARCH & STRATEGIC ANALYSIS -->
-<section id="research" aria-labelledby="research-h">
-  <div class="section-wrap">
-    <div class="section-label">Research &amp; Strategic Analysis</div>
-    <h2 class="section-h2" id="research-h">Structured research behind the diagnosis.</h2>
-    <p class="section-sub">Research is how I approach unfamiliar problems: frame the question, gather evidence from more than one source, and synthesise it into something a team can decide on. It started in consulting research and psychology, and I still apply it to Southeast Asian markets.</p>
-    <ul class="research-points">
-      <li class="research-point"><strong>Consulting research</strong><span>Literature reviews, Vietnamese–English translation, and data analysis at Bain &amp; Company, on projects for Vietnamese companies.</span></li>
-      <li class="research-point"><strong>Research design</strong><span>Led the Vietnam Norming Project at KOSH Consulting Group — 150+ sign-ups in 3 days.</span></li>
-      <li class="research-point"><strong>Market analysis</strong><span>Bilingual English and Vietnamese desk research on Southeast Asian markets, policy, and infrastructure.</span></li>
-    </ul>
-    <div class="case-accordion">
-      <article class="case-item case-study-anchor" id="case-sea-ai">
-        <div class="case-head">
-          <div class="case-kicker">Independent research exercise</div>
-          <h3 class="case-h3">Southeast Asia Research Note: Vietnam &amp; Malaysia AI Infrastructure Opportunity</h3>
-          <p class="case-summary">Context: Malaysia and Vietnam are both positioning for AI infrastructure investment in Southeast Asia, with different policy, energy, and talent trade-offs.</p>
-          <div class="case-meta">
-            <div class="case-tags"><span class="case-tag blue">Market Analysis</span><span class="case-tag teal">Southeast Asia</span><span class="case-tag">Synthesis</span></div>
-            <span class="impact-pill muted">Independent research</span>
+<!-- RESEARCH -->
+<section id="research" class="sec" aria-labelledby="research-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-h2" id="research-h">Structured research behind the diagnosis.</h2>
+      <span class="sec-meta">3 activities · 1 note</span>
+    </div>
+    <p class="sec-sub">Research is how I approach unfamiliar problems: frame the question, gather evidence from more than one source, and synthesise it into something a team can decide on. It started in consulting research and psychology, and I still apply it to Southeast Asian markets.</p>
+    <div class="research-points">
+      <div class="research-point"><strong>Consulting research</strong><span>Literature reviews, Vietnamese–English translation, and data analysis at Bain &amp; Company, on projects for Vietnamese companies.</span></div>
+      <div class="research-point"><strong>Research design</strong><span>Led the Vietnam Norming Project at KOSH Consulting Group — 150+ sign-ups in 3 days.</span></div>
+      <div class="research-point"><strong>Market analysis</strong><span>Bilingual English and Vietnamese desk research on Southeast Asian markets, policy, and infrastructure.</span></div>
+    </div>
+    <div class="research-block">
+      <div class="case-accordion">
+        <article class="case-item case-study-anchor" id="case-sea-ai" data-id="RN-01">
+          <div class="case-head">
+            <h3 class="case-h3">Southeast Asia Research Note: Vietnam &amp; Malaysia AI Infrastructure Opportunity</h3>
+            <p class="case-summary">Context: Malaysia and Vietnam are both positioning for AI infrastructure investment in Southeast Asia, with different policy, energy, and talent trade-offs.</p>
+            <div class="case-meta">
+              <div class="case-tags"><span class="case-tag case-org">Independent research</span><span class="case-tag">Market Analysis</span><span class="case-tag">Southeast Asia</span><span class="case-tag">Synthesis</span></div>
+              <span class="impact-pill muted">Independent research</span>
+            </div>
+            <button class="case-toggle" aria-expanded="false" aria-controls="case-panel-3">Expand</button>
           </div>
-          <button class="case-toggle" aria-expanded="false" aria-controls="case-panel-3">Expand</button>
-        </div>
-        <div class="case-body-wrap" id="case-panel-3">
-          <div class="case-body">
-            <div class="case-grid">
-              <div class="case-block" style="grid-column:1/-1"><div class="case-label">Key Question</div><p class="case-text">What market, policy, and infrastructure factors explain the current gap between Malaysia's and Vietnam's AI infrastructure positioning — and what would need to be true for Vietnam to close it?</p></div>
-              <div class="case-block"><div class="case-label">Analysis Areas</div><div class="case-list"><div class="tl-bullet">Policy &amp; investment incentives</div><div class="tl-bullet">Energy &amp; land capacity</div><div class="tl-bullet">Talent pipeline</div><div class="tl-bullet">Regional competitive positioning</div></div></div>
-              <div class="case-block"><div class="case-label">Output Format</div><p class="case-text">Framed as a side-by-side comparison of sourced findings, organised around a recommendation framework. An independent exercise — not investment advice.</p></div>
-              <div class="case-block" style="grid-column:1/-1"><div class="case-label">Method</div><p class="case-text">Desk research using English- and Vietnamese-language sources.</p></div>
+          <div class="case-body-wrap" id="case-panel-3">
+            <div class="case-body">
+              <div class="case-grid">
+                <div class="case-block wide"><div class="case-label">Key Question</div><p class="case-text">What market, policy, and infrastructure factors explain the current gap between Malaysia's and Vietnam's AI infrastructure positioning — and what would need to be true for Vietnam to close it?</p></div>
+                <div class="case-block"><div class="case-label">Analysis Areas</div><div class="case-list"><div class="tl-bullet">Policy &amp; investment incentives</div><div class="tl-bullet">Energy &amp; land capacity</div><div class="tl-bullet">Talent pipeline</div><div class="tl-bullet">Regional competitive positioning</div></div></div>
+                <div class="case-block"><div class="case-label">Output Format</div><p class="case-text">Framed as a side-by-side comparison of sourced findings, organised around a recommendation framework. An independent exercise — not investment advice.</p></div>
+                <div class="case-block wide"><div class="case-label">Method</div><p class="case-text">Desk research using English- and Vietnamese-language sources.</p></div>
+              </div>
             </div>
           </div>
-        </div>
-      </article>
+        </article>
+      </div>
     </div>
   </div>
 </section>
 
-<div class="section-divider"></div>
-
-<!-- 8. CONTACT -->
-<section id="contact" aria-labelledby="contact-h">
-  <div class="contact-inner">
-    <div class="section-label" style="justify-content:center;margin-bottom:1rem">Contact</div>
-    <h2 class="contact-h2" id="contact-h">Open to product, business analysis, risk operations and transformation roles in Singapore.</h2>
+<!-- CONTACT -->
+<section id="contact" class="sec contact-band" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="contact-h2" id="contact-h">Open to product, business analysis, risk operations and transformation roles.</h2>
+    </div>
     <p class="contact-sub">If your team needs someone to define a product, structure its requirements, or keep a platform's decisions consistent and fair, I'd be glad to talk.</p>
     <div class="contact-info">
-      <div class="contact-item">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4l6 5 6-5M2 4h12v8H2V4z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <a href="mailto:chiamingcat@gmail.com">chiamingcat@gmail.com</a>
-      </div>
-      <div class="contact-item">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1C5.24 1 3 3.24 3 6c0 4 5 9 5 9s5-5 5-9c0-2.76-2.24-5-5-5zm0 6.5A1.5 1.5 0 118 4a1.5 1.5 0 010 3.5z" stroke="currentColor" stroke-width="1.3"/></svg>
-        <span>Singapore</span>
-      </div>
-      <div class="contact-item">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3h2l1 3.5-1.5 1A8 8 0 009.5 11.5l1-1.5L14 11v2a1 1 0 01-1 1A12 12 0 012 4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.3"/></svg>
-        <a href="tel:+6597121396">(+65) 9712 1396</a>
-      </div>
+      <div class="contact-item"><span class="small">Email</span><a href="mailto:chiamingcat@gmail.com">chiamingcat@gmail.com</a></div>
+      <div class="contact-item"><span class="small">Phone</span><a href="tel:+6597121396">(+65) 9712 1396</a></div>
+      <div class="contact-item"><span class="small">Availability</span><span>Open to new opportunities</span></div>
     </div>
     <div class="contact-ctas">
       <a href="mailto:chiamingcat@gmail.com" class="btn-primary">Email Me</a>
@@ -1653,11 +1289,13 @@ footer{
   </div>
 </section>
 
-</main><!-- /#main-content -->
+</main>
 
 <footer>
-  <span>© 2026 Ming Cat Chia</span>
-  <span style="font-family:var(--mono)">Product · Business Analysis · Risk Operations · Singapore</span>
+  <div class="wrap">
+    <span>© 2026 Ming Cat Chia</span>
+    <span class="mono">Product · Business Analysis · Risk Operations · Technology</span>
+  </div>
 </footer>
 
 <script>
