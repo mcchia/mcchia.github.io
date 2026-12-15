@@ -32,11 +32,6 @@
       addrEl.textContent = lang === "vi" ? get("contact.streetAddressVi") : get("contact.streetAddressEn");
     }
   }
-  /* Download links */
-  var dl = CFG.downloads || {};
-  doc.querySelectorAll("[data-enquiry='profile']").forEach(function (a) {
-    if (dl.profile) { a.setAttribute("href", dl.profile); a.setAttribute("download", ""); a.removeAttribute("data-enquiry"); }
-  });
 
   /* ---------- Review mode (?review=1) ---------- */
   var qs = new URLSearchParams(location.search);

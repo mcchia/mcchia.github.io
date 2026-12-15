@@ -19,16 +19,16 @@ Preview locally: `python3 -m http.server` in this folder.
 
 1. **Indexing is OFF** (`noindex`). Set `allowIndexing: true` in `config.js` after review, and add the site to the sitemap if wanted.
 2. **Enquiry form** — set `form.endpoint` (Formspree / Getform / Basin). Until then the form opens the visitor's email client.
-3. **Contact details** — confirm email (`thienlockhangrice@gmail.com`) and phone; a company-domain email is more credible to importers. Add WhatsApp if used.
+3. **Contact details** — set to linhnhk514@gmail.com / +84 983 050 104 (confirmed). A company-domain email would look more credible; add WhatsApp in `config.js` if used.
 4. **Address** — the registered office looks residential, so only "Hanoi, Vietnam" is shown. Switch on `showStreetAddress` only if it is a genuine business premises.
 5. **Food-safety certificate** 129/2023/NNPTNT-LAN (14 Jul 2023) is hidden: such certificates are usually valid 3 years, so it may have expired. Confirm before enabling `showFoodSafetyCert`.
 6. **Production partner** — copy says rice is milled at a *contracted partner facility in Long An*, as stated on the product declaration (manufacturer: V.S Thiên Lộc Phú Co., Ltd). Confirm the aerial/machinery photos show that facility, and decide whether to name it.
-7. **ST25 name** — confirm you hold the right to use "ST25" on pack and in marketing (the variety's naming and seed rights are contested in Vietnam). The "World's Best Rice 2019" line refers to the *variety*, not to a Thiên Lộc Khang award.
+7. **ST25 name** — owner confirmed the ST25 name will be used. The "World's Best Rice 2019" line refers to the *variety*, not to a Thiên Lộc Khang award.
 8. **Lab report** — the figures come from one 500 g sample (VNTEST, May 2025). Replace with a current report if you have one.
 9. **Jasmine 5 % spec** — copied from the English quotation template; confirm it is an active offer. Price, payment terms, MOQ and Incoterm/port were deliberately **not** published.
-10. **1 kg pack / Tết gift sets** — taken from a third-party corporate Tết catalogue that lists your ST25. The product declaration documents only the 5 kg bag. The catalogue's publisher is not named; ask them before listing as a partner.
+10. **Tết gift sets** — the 1 kg pack is confirmed. The catalogue publisher is not named; ask them before listing as a partner.
 11. **Event section** — photo/video are from 24 Nov 2026 with no event name/organiser; add it, and confirm the people shown agree to appear.
-12. **Downloads** — no public-safe brochure exists (the "Hồ sơ TLK" PDF contains personal ID numbers; never publish it). Put a clean company profile in `assets/docs/` and list it in `config.js → downloads`.
+12. **No downloads** — the site offers "Contact us" only; the "Hồ sơ TLK" PDF contains personal ID numbers and must never be published.
 13. **Vietnamese copy** and the **privacy notice** are drafts: please have a native sales lead and a lawyer proofread them.
 
 ## Deliberately not on the site

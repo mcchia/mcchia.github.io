@@ -18,13 +18,11 @@ window.TLK_CONFIG = {
   },
 
   contact: {
-    // Both values appear on the product self-declaration (public document).
-    // [REVIEW] Confirm these are the addresses you want the sales team to use.
-    //          A company-domain email (e.g. sales@yourdomain) looks more credible to importers than Gmail.
-    email: "thienlockhangrice@gmail.com",
-    phoneDisplay: "+84 984 542 521",
-    phoneHref: "+84984542521",
-    whatsapp: "",                         // [REVIEW] e.g. "84984542521" (digits only). Leave empty to hide the button.
+    // Confirmed by owner. A company-domain email (e.g. sales@yourdomain) would look more credible to importers than Gmail.
+    email: "linhnhk514@gmail.com",
+    phoneDisplay: "+84 983 050 104",
+    phoneHref: "+84983050104",
+    whatsapp: "",                         // e.g. "84983050104" (digits only). Leave empty to hide the button.
     city: "Hanoi, Vietnam",
 
     // The registered office on the certificate looks like a residential-style address
@@ -42,16 +40,6 @@ window.TLK_CONFIG = {
   form: {
     endpoint: "",
     subjectPrefix: "[Website enquiry]"
-  },
-
-  // Downloadable documents. [REVIEW] No brochure / company profile PDF suitable for public release was supplied
-  // (the "Hồ sơ TLK" file contains personal ID numbers and must NOT be published).
-  // When you have a clean company profile or catalogue, add it to /assets/docs/ and list it here, e.g.
-  //   { id: "profile", file: "assets/docs/thien-loc-khang-company-profile.pdf" }
-  // While a file is missing, the download buttons open the enquiry form pre-set to "Company profile / catalogue".
-  downloads: {
-    profile: "",
-    catalogue: ""
   },
 
   // Content switches
