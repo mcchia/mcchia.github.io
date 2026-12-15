@@ -9,8 +9,6 @@ window.TLK_VI = {
   nav_about: "Giới thiệu", nav_products: "Sản phẩm", nav_quality: "Chất lượng", nav_production: "Sản xuất",
   nav_partners: "Hợp tác", nav_gifting: "Quà tặng", nav_contact: "Liên hệ",
   cta_quote: "Yêu cầu báo giá", cta_samples: "Yêu cầu mẫu thử",
-
-  hero_eyebrow: "Việt Nam · Gạo thơm ST25 · Cung ứng B2B",
   hero_title: "Gạo Việt chất lượng –<br><em>Kết nối đối tác toàn cầu.</em>",
   hero_lead: "Gạo ST25 từ vùng Đồng bằng sông Cửu Long, có hồ sơ minh bạch và truy xuất được, đóng gói theo đơn hàng cho nhà nhập khẩu, nhà phân phối, hệ thống bán lẻ, doanh nghiệp dịch vụ thực phẩm và khách hàng doanh nghiệp.",
   hc_title: "Dựa trên hồ sơ, không phải khẩu hiệu",
@@ -22,8 +20,6 @@ window.TLK_VI = {
 
   f1: "Công ty thành lập tại Hà Nội", f2: "Gạo thơm ST25, một giống duy nhất", f3: "Đối tác sản xuất tại Đồng bằng sông Cửu Long",
   f4: "Tháng hạn sử dụng kể từ ngày sản xuất", f5: "Mã vạch đăng ký GS1 và xác thực trực tuyến",
-
-  about_eyebrow: "01 — Giới thiệu",
   about_title: "Nhà cung cấp gạo có trụ sở tại Hà Nội, đặt hồ sơ và điều kiện thương mại rõ ràng lên hàng đầu.",
   about_p1: "Công ty TNHH Sản xuất và Thương mại Thiên Lộc Khang được thành lập tại Hà Nội năm 2025 với mục tiêu đưa gạo thơm Việt Nam đến khách hàng chuyên nghiệp theo cách có thể kiểm chứng: giống gạo xác định, tiêu chí chất lượng nêu rõ, kết quả thử nghiệm, mã vạch đăng ký và bản tự công bố sản phẩm có ký tên.",
   about_p2: "Gạo của chúng tôi được xay xát tại cơ sở sản xuất liên kết ở tỉnh Long An, giữa vùng Đồng bằng sông Cửu Long, và được điều hành từ trụ sở tại Hà Nội. Chúng tôi là doanh nghiệp trẻ và nói rõ điều đó — điều chúng tôi mang lại là đầu mối làm việc trực tiếp, phản hồi nhanh cùng hồ sơ có thể đối chiếu, thay vì những tuyên bố không thể chứng minh.",
@@ -33,8 +29,7 @@ window.TLK_VI = {
   p2_t: "Chất lượng &amp; ổn định", p2_p: "Một giống gạo xác định, tiêu chí chất lượng ghi trên bao bì và phiếu thử nghiệm của đơn vị độc lập giúp khách hàng có căn cứ cụ thể để đối chiếu.",
   p3_t: "Nguồn gốc minh bạch", p3_p: "Nơi sản xuất, đơn vị sản xuất và đơn vị chịu trách nhiệm được ghi trên bao bì. Mỗi bao có mã vạch GS1 và sản phẩm có thể được xác thực trực tuyến qua GS1 Việt Nam.",
   p4_t: "Hợp tác chuyên nghiệp", p4_p: "Quy cách đóng gói, khối lượng, điểm đến và điều kiện thương mại được thống nhất bằng văn bản trong từng báo giá để hai bên cùng nắm rõ nội dung cung ứng.",
-
-  prod_eyebrow: "02 — Sản phẩm", prod_title: "Giải pháp gạo cho thương mại, bán lẻ và dịch vụ thực phẩm.",
+  prod_title: "Giải pháp gạo cho thương mại, bán lẻ và dịch vụ thực phẩm.",
   prod_lead: "Một sản phẩm chủ lực mang thương hiệu, một tiêu chuẩn gạo thơm hướng xuất khẩu và quy cách đóng gói linh hoạt. Tiêu chuẩn cuối cùng, quy cách và khối lượng được xác nhận trong từng báo giá.",
   pr1_tag: "Chủ lực · Thương hiệu riêng", pr1_sub: "Gạo thơm ST25 Lộc Khang — gạo thơm, 100% giống ST25.",
   pr1_p: "Hạt gạo dài, thon, cơm dẻo thơm. Cung ứng dưới dạng bao bán lẻ mang thương hiệu và dạng bao lớn cho nhà phân phối, bán sỉ và dịch vụ thực phẩm.",
@@ -52,8 +47,7 @@ window.TLK_VI = {
   pr3_p: "Bản tự công bố sản phẩm cho phép đóng gói khối lượng tịnh khác 5 kg theo yêu cầu của khách hàng, với khối lượng ghi rõ trên bao bì. Hãy cho chúng tôi biết quy cách phù hợp với thị trường, kệ hàng hoặc bếp ăn của bạn.",
   pr3_1: "Bao bán lẻ cho siêu thị và nhà phân phối", pr3_2: "Bao lớn cho bán sỉ và dịch vụ thực phẩm", pr3_3: "Yêu cầu đóng gói và nhãn mác được trao đổi theo từng đơn hàng",
   pr3_note: "Các phương án nhãn riêng và thương hiệu riêng được xác nhận theo từng trường hợp.", pr3_cta: "Gửi yêu cầu mua số lượng lớn →",
-
-  q_eyebrow: "03 — Chất lượng &amp; truy xuất", q_title: "Bằng chứng để bạn kiểm tra trước khi đặt hàng.",
+  q_title: "Bằng chứng để bạn kiểm tra trước khi đặt hàng.",
   q_lead: "Chúng tôi muốn đưa ra tài liệu thay vì tính từ. Dưới đây là các hồ sơ hiện có cho gạo ST25 của chúng tôi.",
   q1_t: "Phiếu kết quả thử nghiệm độc lập", q1_meta: "Viện Kiểm nghiệm và Kiểm định Chất lượng VNTEST · cấp ngày 23/05/2025 · một mẫu gạo ST25 khối lượng 500 g",
   q_param: "Chỉ tiêu", q_res: "Kết quả ghi nhận",
@@ -68,13 +62,11 @@ window.TLK_VI = {
   d_t: "Tài liệu cung cấp cho khách hàng phù hợp",
   d1: "Giấy chứng nhận đăng ký doanh nghiệp", d2: "Bản tự công bố sản phẩm", d3: "Phiếu kết quả thử nghiệm", d4: "Giấy chứng nhận mã doanh nghiệp GS1", d5: "Thiết kế bao bì &amp; quy cách nhãn",
   d_cta: "Yêu cầu hồ sơ năng lực &amp; tài liệu",
-
-  pd_eyebrow: "04 — Sản xuất", pd_title: "Xay xát hiện đại giữa vùng Đồng bằng sông Cửu Long.",
+  pd_title: "Xay xát hiện đại giữa vùng Đồng bằng sông Cửu Long.",
   pd_lead: "Gạo của chúng tôi được xay xát tại cơ sở của đối tác sản xuất ở tỉnh Long An. Các hình ảnh dưới đây được chụp tại cơ sở; thiết bị trong ảnh gồm dây chuyền xay xát Bühler và máy bắn màu quang học SORTEX.",
   g1: "Máy bắn màu quang học", g2: "Máy xay xát", g3: "Dây chuyền chế biến", g4: "Dây chuyền xát trắng &amp; đánh bóng",
   pd_note: "<strong>Cách chúng tôi vận hành.</strong> Thiên Lộc Khang sở hữu thương hiệu, tiêu chuẩn sản phẩm, hồ sơ chất lượng và mối quan hệ với khách hàng. Việc xay xát do đối tác sản xuất liên kết thực hiện; tên và địa chỉ đơn vị này được ghi trên nhãn sản phẩm.",
-
-  pt_eyebrow: "05 — Hợp tác", pt_title: "Được xây dựng cho khách hàng chuyên nghiệp.", pt_lead: "Dù bạn nhập khẩu theo container hay bày hàng trên kệ, chúng tôi bắt đầu từ nhu cầu của bạn rồi xây dựng tiêu chuẩn, quy cách đóng gói và báo giá phù hợp.",
+  pt_title: "Được xây dựng cho khách hàng chuyên nghiệp.", pt_lead: "Dù bạn nhập khẩu theo container hay bày hàng trên kệ, chúng tôi bắt đầu từ nhu cầu của bạn rồi xây dựng tiêu chuẩn, quy cách đóng gói và báo giá phù hợp.",
   au1_t: "Nhà nhập khẩu &amp; công ty thương mại", au1_p: "Báo giá xuất khẩu theo Incoterms® 2020, thống nhất trước tiêu chuẩn, quy cách đóng gói và điểm đến.",
   au2_t: "Nhà phân phối &amp; bán sỉ", au2_p: "Bao bán lẻ ST25 có thương hiệu và quy cách bao lớn cho phân phối khu vực và toàn quốc.",
   au3_t: "Siêu thị &amp; hệ thống bán lẻ", au3_p: "Mã vạch đăng ký GS1, bao bì có nhãn và hồ sơ sẵn sàng cho trao đổi đưa hàng lên kệ.",
@@ -85,25 +77,21 @@ window.TLK_VI = {
   st2_t: "Mẫu thử &amp; tiêu chuẩn", st2_p: "Trao đổi về mẫu thử và xác nhận tiêu chuẩn sản phẩm.",
   st3_t: "Báo giá", st3_p: "Báo giá bằng văn bản kèm điều kiện thương mại và thời hạn hiệu lực.",
   st4_t: "Hợp đồng &amp; giao hàng", st4_p: "Hợp đồng, chứng từ và kế hoạch giao hàng.",
-
-  gf_eyebrow: "06 — Quà tặng doanh nghiệp &amp; Tết", gf_title: "Gạo đầy lu ngày Tết: món quà mang trọn ý nghĩa.",
+  gf_title: "Gạo đầy lu ngày Tết: món quà mang trọn ý nghĩa.",
   gf_p1: "Theo truyền thống Việt Nam, lu gạo đầy ngày Tết gửi gắm mong ước một năm no đủ. Gạo thơm ST25 Thiên Lộc Khang đã được sử dụng làm thành phần gạo trong các set quà Tết doanh nghiệp mùa Tết 2027.",
   gf_p2: "Nếu bạn dự định tặng quà cho nhân viên, khách hàng hoặc đối tác, chúng tôi có thể cung ứng ST25 với quy cách phù hợp làm quà tặng và phối hợp cùng đơn vị đóng gói quà hoặc nhà phân phối về số lượng và lịch giao hàng.",
   gf1: "Bao bán lẻ 1 kg và 5 kg", gf2: "Số lượng lớn cho chương trình quà tặng nhân viên và khách hàng", gf3: "Cung ứng cho đơn vị đóng gói quà, hộp quà và nhà phân phối doanh nghiệp",
   gf_cta: "Tìm hiểu quà tặng doanh nghiệp",
-
-  ev_eyebrow: "07 — Hoạt động", ev_title: "Gặp đội ngũ của chúng tôi tại các hội chợ triển lãm.",
+  ev_title: "Gặp đội ngũ của chúng tôi tại các hội chợ triển lãm.",
   ev_p: "Chúng tôi giới thiệu gạo ST25 tại các sự kiện thương mại, nấu và phục vụ ngay tại gian hàng để khách hàng tự đánh giá. Hãy liên hệ để sắp xếp cuộc gặp hoặc buổi thử cơm.",
   ev_cap: "Gian hàng Thiên Lộc Khang, tháng 11/2026.",
-
-  faq_eyebrow: "08 — Câu hỏi của khách hàng", faq_title: "Câu hỏi thường gặp",
+  faq_title: "Câu hỏi thường gặp",
   fq1_q: "Số lượng đặt hàng tối thiểu và giá như thế nào?", fq1_a: "Khối lượng, giá, quy cách đóng gói và điều khoản thanh toán phụ thuộc vào sản phẩm, điểm đến và điều kiện thương mại, được nêu trong từng báo giá bằng văn bản. Hãy gửi nhu cầu qua biểu mẫu và đội ngũ kinh doanh sẽ phản hồi.",
   fq2_q: "Tôi có thể nhận mẫu thử không?", fq2_a: "Có, vui lòng yêu cầu mẫu thử qua biểu mẫu kèm thông tin công ty và mục đích sử dụng. Khả năng cung cấp mẫu và cách thức giao mẫu được xác nhận riêng cho từng trường hợp.",
   fq3_q: "Quý công ty chào giá theo điều kiện thương mại nào?", fq3_a: "Báo giá xuất khẩu được lập theo Incoterms® 2020. Cảng, điều kiện và phương thức thanh toán được thống nhất theo từng yêu cầu.",
   fq4_q: "Làm thế nào để xác thực sản phẩm?", fq4_a: "Quét mã QR trong phần Chất lượng hoặc dùng liên kết xác thực để mở hồ sơ trên GS1 Việt Nam. Tài liệu thử nghiệm và đăng ký được cung cấp khi có yêu cầu.",
   fq5_q: "Quý công ty có cung cấp giống gạo khác không?", fq5_a: "Trọng tâm của chúng tôi là gạo thơm ST25 và tiêu chuẩn gạo thơm 5% tấm. Nếu bạn cần loại khác, hãy gửi yêu cầu và chúng tôi sẽ tư vấn khả năng cung ứng.",
-
-  ct_eyebrow: "09 — Liên hệ", ct_title: "Bắt đầu trao đổi với đội ngũ kinh doanh của chúng tôi.",
+  ct_title: "Bắt đầu trao đổi với đội ngũ kinh doanh của chúng tôi.",
   ct_p: "Yêu cầu báo giá, gửi nhu cầu mua số lượng lớn, đề nghị mẫu thử hoặc trao đổi về hợp tác phân phối và thương mại quốc tế. Chúng tôi phản hồi qua email.",
   ct_email: "Email", ct_phone: "Điện thoại", ct_loc: "Trụ sở", ct_legal: "Công ty TNHH Sản xuất và Thương mại Thiên Lộc Khang",
   fm_title: "Biểu mẫu yêu cầu", fm_type: "Tôi muốn", fm_product: "Sản phẩm quan tâm",

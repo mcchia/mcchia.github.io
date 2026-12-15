@@ -1,7 +1,7 @@
 /* THIÊN LỘC KHANG — corporate site
    Palette drawn from the brand pack: leaf green, rice gold, cream. */
 :root{
-  --ink:#0c2217; --forest:#123a22; --green:#2a7d3a; --leaf:#4f9a45;
+  --ink:#0c2217; --forest:#123a22; --green:#25733a; --leaf:#4f9a45;
   --gold:#e0a82a; --gold-d:#8a6208; --cream:#fbf4dc; --paper:#f6f1e3; --white:#fff;
   --text:#1d2b22; --muted:#5a665e; --line:rgba(12,34,23,.14);
   --serif:"Fraunces",Georgia,"Times New Roman",serif;
@@ -15,7 +15,7 @@ body{margin:0;font:400 16.5px/1.7 var(--sans);color:var(--text);background:var(-
 img,video{max-width:100%;display:block}
 h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.14;margin:0 0 .5em;color:var(--ink);letter-spacing:-.01em}
 h1{font-size:clamp(2.5rem,6vw,4.6rem);color:#fff}
-h1 em{font-style:italic;color:var(--gold)}
+h1 em{font-style:normal;color:var(--gold)}
 h2{font-size:clamp(1.8rem,3.4vw,2.7rem)}
 h3{font-size:1.28rem}
 p{margin:0 0 1em}
@@ -44,14 +44,14 @@ a{color:inherit}
 .link-btn{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 
 /* ---------- Header ---------- */
-.site-header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s;background:linear-gradient(rgba(12,34,23,.55),transparent)}
+.site-header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s;background:rgba(8,26,16,.88);backdrop-filter:blur(8px)}
 .site-header.scrolled{background:rgba(12,34,23,.96);box-shadow:0 6px 24px rgba(0,0,0,.18);backdrop-filter:blur(8px)}
 .header-inner{display:flex;align-items:center;gap:24px;height:74px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
 .brand img{height:34px;width:auto}
 .brand-text{display:flex;flex-direction:column;line-height:1.15}
 .brand-text b{font:500 1.18rem var(--serif);letter-spacing:.01em}
-.brand-text small{white-space:nowrap;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.brand-text small{white-space:nowrap;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .nav{display:flex;gap:22px;margin-left:auto}
 .nav a{white-space:nowrap;color:rgba(255,255,255,.88);text-decoration:none;font-size:.88rem;font-weight:500;position:relative;padding:6px 0}
 .nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--gold);transition:right .3s var(--ease)}
@@ -126,7 +126,7 @@ figcaption{font-size:.82rem;color:var(--muted);margin-top:.8rem}
 .product-body h3{font-size:clamp(1.8rem,3vw,2.5rem)}
 .product-body h3 span{color:var(--green);font-style:italic}
 .product-sub{color:var(--gold-d);font-weight:600;font-size:.95rem}
-.tag{display:inline-block;font:600 .68rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--green);background:rgba(42,125,58,.1);padding:.5em 1em;border-radius:999px;margin-bottom:1rem}
+.tag{display:inline-block;font:600 .72rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--green);background:rgba(42,125,58,.1);padding:.5em 1em;border-radius:999px;margin-bottom:1rem}
 .tag-light{color:var(--gold);background:rgba(224,168,42,.14)}
 .spec{width:100%;border-collapse:collapse;margin:1.4rem 0;font-size:.92rem}
 .spec th,.spec td{padding:.7em 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
